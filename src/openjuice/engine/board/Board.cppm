@@ -17,6 +17,7 @@ import :Panel;
 
 import stdx;
 
+using stdx::collections::EnumSet;
 using stdx::collections::Queue;
 using stdx::collections::HashMap;
 using stdx::collections::Vector;
@@ -200,7 +201,7 @@ private:
          * @param to The Panel to which the edge leads.
          * @throws OutOfRangeException if from not in adjList, or if to not in reverseAdjList
          */
-        THROWS(OutOfRangeException)
+        [[=Throws<OutOfRangeException>]]
         void addEdge(const SharedPointer<Panel>& from, const SharedPointer<Panel>& to) {
             adjList.at(from).push_back(to);
             reverseAdjList.at(to).push_back(from);

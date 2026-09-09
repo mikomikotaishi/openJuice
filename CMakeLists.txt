@@ -238,9 +238,7 @@ set(CMAKE_LIBRARY_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/lib")
 set(FTXUI_BUILD_MODULES ON CACHE BOOL "Enable FTXUI module support")
 set(STDLIBX_BUILD_EXAMPLES OFF CACHE BOOL "Build the examples for stdlibx" FORCE) # Disable examples
 set(STDLIBX_BUILD_TESTS OFF CACHE BOOL "Build the tests for stdlibx" FORCE) # Disable tests
-# Reflection is GCC-only and lives on the experimental/reflection branch.
-# main must build with GCC and Clang, so keep it off here.
-set(STDLIBX_ENABLE_REFLECTION OFF CACHE BOOL "Enable C++26 reflection" FORCE)
+set(STDLIBX_ENABLE_REFLECTION ON CACHE BOOL "Enable C++26 reflection" FORCE)
 
 # Keep `import std` (CMAKE_CXX_MODULE_STD) from leaking into third-party
 # dependencies that build as C++14/17

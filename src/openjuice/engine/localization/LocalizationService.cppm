@@ -23,7 +23,11 @@ import :LocalizationError;
 using stdx::collections::Vector;
 using stdx::core::ReferenceWrapper;
 using stdx::fs::Path;
+using stdx::inject::Inject;
+using stdx::inject::Named;
+using stdx::inject::Singleton;
 using stdx::mem::SharedPointer;
+using stdx::meta::reflect::Class;
 using stdx::net::Uri;
 using stdx::util::logging::Logger;
 
@@ -35,7 +39,7 @@ BEGIN_MODULE_NAMESPACE(openjuice::engine::localization);
  * @class LocalizationService
  * @brief Service class for loading localization and game initialization.
  */
-export class LocalizationService final {
+export class [[=Singleton]] LocalizationService final {
 public:
     static constexpr StringView PATH_ABILITIES_FILE = "./assets/define/{:s}/abilities.txt"; ///< File containing ability localization.
     static constexpr StringView PATH_CARDARTISTS_FILE = "./assets/define/{:s}/cardartists.txt"; ///< File containing card artist localization.
@@ -184,9 +188,13 @@ public:
     /**
      * @brief Constructs a new LocalizationService object.
      * @param logger The injected logger.
-     * @param settings The injected settings service, used to determine the game language.
+     * @param settings The injected settings service.
      */
-    LocalizationService(SharedPointer<Logger> logger, SharedPointer<SettingsService> settings):
+    [[=Inject]]
+    LocalizationService(
+        [[=Named(*Class<LocalizationService>().name())]] SharedPointer<Logger> logger,
+        SharedPointer<SettingsService> settings
+    ):
         logger{Ops::move(logger)},
         language{settings->getLanguage()} {
         if (init()) {
