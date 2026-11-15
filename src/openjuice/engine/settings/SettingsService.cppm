@@ -20,25 +20,18 @@ import openjuice.engine.localization.Language;
 import openjuice.engine.save;
 import openjuice.engine.util;
 
-import marzer.toml;
-
+using stdx::data::toml::Toml;
+using stdx::data::toml::TomlParseException;
+using stdx::data::toml::TomlView;
 using stdx::fs::FileSystemException;
 using stdx::fs::Path;
 using stdx::io::IOException;
-using stdx::io::IOState;
-using stdx::io::OutputFileStream;
 using stdx::mem::SharedPointer;
 using stdx::time::Milliseconds;
 using stdx::util::logging::Logger;
-using stdx::util::logging::LoggerFactory;
 
 using openjuice::engine::localization::Language;
 using openjuice::engine::save::ProfileManager;
-
-using marzer::toml::NodeView;
-using marzer::toml::TomlNode;
-using marzer::toml::TomlParseException;
-using marzer::toml::TomlTable;
 
 BEGIN_MODULE_NAMESPACE(openjuice::engine::settings);
 
@@ -59,7 +52,7 @@ public:
      * @enum Error
      * @brief Enumeration of errors occuring in SettingsService operations
      */
-    enum class Error: u8 {
+    enum class Error : u8 {
         DESERIALIZATION_FAILED, ///< Deserialization of settings data failed
         CORRUPTED_SETTINGS_TOML, ///< The TOML file storing the settings is corrupted or has invalid data
         SETTINGS_LOAD_FAILED, ///< Loading settings data failed
@@ -67,36 +60,6 @@ public:
         SETTINGS_SAVE_WRITE_FAILED, ///< Writing settings data to file failed
         SETTINGS_SAVE_FAILED, ///< Saving settings data failed
     };
-
-    /**
-     * @brief Converts a language to its persisted, human-readable code.
-     * @param lang The language to convert.
-     * @return The language code (e.g. "en").
-     */
-    [[nodiscard]]
-    static String languageToCode(Language lang) noexcept {
-        switch (lang) {
-            case Language::ENGLISH:
-                return "en";
-            case Language::SPANISH:
-                return "sp";
-            case Language::FRENCH:
-                return "fr";
-            case Language::PORTUGUESE_BR:
-                return "ptbr";
-            case Language::RUSSIAN:
-                return "ru";
-            case Language::JAPANESE:
-                return "jp";
-            case Language::CHINESE_SIMPLIFIED:
-                return "chs";
-            case Language::CHINESE_TRADITIONAL:
-                return "cht";
-            case Language::KOREAN:
-                return "ko";
-        }
-        Ops::unreachable();
-    }
 
     /**
      * @brief Converts a persisted language code back into a language.
@@ -135,13 +98,13 @@ private:
 
     /**
      * @brief Deserializes a TOML into this instance's settings.
-     * @param table The TOML table to deserialize from.
+     * @param data The TOML value to deserialize from.
      * @return Expected<void, SettingsService::Error> indicating success or failure.
      */
     [[nodiscard]]
-    Expected<void, Error> deserialize(const TomlTable& table) noexcept {
+    Expected<void, Error> deserialize(const Toml& data) noexcept {
         try {
-            if (NodeView<const TomlNode> languageNode = table["language"]; languageNode.node() != nullptr) {
+            if (const TomlView languageNode = data["language"]; languageNode) {
                 if (Optional<String> languageValue = languageNode.value<String>(); languageValue.has_value()) {
                     if (Optional<Language> parsed = languageFromCode(*languageValue); parsed.has_value()) {
                         language = *parsed;
@@ -158,7 +121,7 @@ private:
                 language = Language::ENGLISH;
             }
 
-            if (NodeView<const TomlNode> frameRateNode = table["frameRate"]; frameRateNode.node() != nullptr) {
+            if (const TomlView frameRateNode = data["frameRate"]; frameRateNode) {
                 if (Optional<i64> frameRateValue = frameRateNode.value<i64>(); frameRateValue.has_value()) {
                     if (*frameRateValue >= 1 && *frameRateValue <= 600) {
                         frameRate = static_cast<u16>(*frameRateValue);
@@ -195,17 +158,17 @@ private:
 public:
     /**
      * @brief Constructs a new SettingsService object.
-     * @param loggerFactory The injected logger factory.
+     * @param logger The injected logger.
      */
-    explicit SettingsService(SharedPointer<LoggerFactory> loggerFactory):
-        logger{loggerFactory->of("SettingsService")} {
+    explicit SettingsService(SharedPointer<Logger> logger):
+        logger{Ops::move(logger)} {
         try {
             stdx::fs::create_directories(ProfileManager::USERDATA_DIR);
             if (Expected<void, Error> result = load(); !result.has_value()) {
-                logger->warn("Failed to load settings during initialization!");
+                this->logger->warn("Failed to load settings during initialization!");
             }
         } catch (const FileSystemException& e) {
-            logger->warn("Failed to create directory {}: {}!", ProfileManager::USERDATA_DIR, e.what());
+            this->logger->warn("Failed to create directory {}: {}!", ProfileManager::USERDATA_DIR, e.what());
         }
     }
 
@@ -238,7 +201,7 @@ public:
      */
     [[nodiscard]]
     Milliseconds getDeltaTime() const noexcept {
-        return (frameRate == 0) ? Milliseconds{0} : Milliseconds{1000 / frameRate};
+        return (frameRate == 0) ? 0ms : 1000ms / frameRate;
     }
 
     /**
@@ -269,7 +232,7 @@ public:
         }
 
         try {
-            TomlTable data = marzer::toml::parse_file(PATH_SETTINGS_FILE);
+            Toml data = Toml::parse_file(PATH_SETTINGS_FILE);
 
             if (!deserialize(data).has_value()) {
                 logger->error("Failed to deserialize settings data!");
@@ -294,15 +257,11 @@ public:
     [[nodiscard]]
     Expected<void, Error> save() noexcept {
         try {
-            TomlTable data;
-            data.insert("language", languageToCode(language));
-            data.insert("frameRate", static_cast<i64>(frameRate));
+            Toml data = Toml::table();
+            data.set("language", Ops::fmt("{:s}", language));
+            data.set("frameRate", static_cast<i64>(frameRate));
 
-            OutputFileStream file{Path(PATH_SETTINGS_FILE)};
-            file.exceptions(IOState::STREAM_ERROR | IOState::IO_OPERATION_FAIL);
-
-            file << data;
-            file.close();
+            data.write_file(PATH_SETTINGS_FILE);
 
             logger->info("Settings saved successfully (language {}, {} fps)!", language, frameRate);
             return {};
@@ -328,11 +287,11 @@ using openjuice::engine::settings::SettingsService;
 namespace stdx::fmt {
     template <>
     struct Formatter<SettingsService::Error> {
-        static constexpr const char* parse(FormatParseContext& ctx) noexcept {
+        constexpr FormatParseContext::iterator parse(FormatParseContext& ctx) noexcept {
             return ctx.begin();
         }
 
-        static FormatContext::iterator format(SettingsService::Error err, FormatContext& ctx) {
+        FormatContext::iterator format(SettingsService::Error err, FormatContext& ctx) const {
             StringView name;
             switch (err) {
                 case SettingsService::Error::DESERIALIZATION_FAILED:

@@ -31,7 +31,7 @@ BEGIN_MODULE_NAMESPACE(openjuice::engine::entity);
  *
  * The Mob class extends the Combatant abstract class and represents a mob entity in the game.
  */
-export class Mob: public Combatant {
+export class Mob : public Combatant {
 public:
     /**
      * @brief Constructor to initialize a Mob object.

@@ -3,7 +3,7 @@
  * @module openjuice.ui.screens:GameplayScreen
  * @brief Definition of the GameplayScreen class.
  *
- * This file contains the definition of the GameplayScreen class.
+ * This is the screen for the actual gameplay.
  */
 
 module;
@@ -36,7 +36,7 @@ BEGIN_MODULE_NAMESPACE(openjuice::ui::screens);
  * @brief Gameplay screen implementation
  * @extends Screen
  */
-export class GameplayScreen final: public Screen {
+export class GameplayScreen final : public Screen {
 private:
     [[maybe_unused]]
     bool initialized = false; ///< Whether the screen has been initialized

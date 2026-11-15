@@ -14,23 +14,15 @@ export module openjuice.engine.save:ProfileManager;
 
 import stdx;
 
-import marzer.toml;
-
+using stdx::data::toml::Toml;
+using stdx::data::toml::TomlParseException;
+using stdx::data::toml::TomlView;
 using stdx::fs::FileSystemException;
 using stdx::fs::Path;
 using stdx::io::IOException;
-using stdx::io::IOS;
-using stdx::io::IOState;
-using stdx::io::OutputFileStream;
 using stdx::mem::SharedPointer;
 using stdx::time::Seconds;
 using stdx::util::logging::Logger;
-using stdx::util::logging::LoggerFactory;
-
-using marzer::toml::NodeView;
-using marzer::toml::TomlNode;
-using marzer::toml::TomlParseException;
-using marzer::toml::TomlTable;
 
 BEGIN_MODULE_NAMESPACE(openjuice::engine::save);
 
@@ -49,7 +41,7 @@ public:
      * @enum Error
      * @brief Enumeration of errors occuring in ProfileManager operations
      */
-    enum class Error: u8 {
+    enum class Error : u8 {
         DESERIALIZATION_FAILED, ///< Deserialization of profile data failed
         CORRUPTED_PROFILE_TOML, ///< The TOML file storing the profile is corrupted or has invalid data
         PROFILE_LOAD_FAILED, ///< Loading profile data failed
@@ -112,13 +104,13 @@ private:
 
     /**
      * @brief Deserializes a TOML into the ProfileData instance.
-     * @param table The TOML table to deserialize from
+     * @param data The TOML value to deserialize from
      * @return Expected<void, ProfileManager::Error> indicating success or failure.
      */
     [[nodiscard]]
-    Expected<void, Error> deserialize(const TomlTable& table) noexcept {
+    Expected<void, Error> deserialize(const Toml& data) noexcept {
         try {
-            if (NodeView<const TomlNode> playerNameNode = table["playerName"]; playerNameNode.node() != nullptr) {
+            if (const TomlView playerNameNode = data["playerName"]; playerNameNode) {
                 if (Optional<String> playerNameValue = playerNameNode.value<String>(); playerNameValue.has_value()) {
                     currentProfile.setPlayerName(*playerNameValue);
                 } else {
@@ -130,7 +122,7 @@ private:
                 currentProfile.setPlayerName("");
             }
 
-            if (NodeView<const TomlNode> playTimeNode = table["totalPlayTime"]; playTimeNode.node() != nullptr) {
+            if (const TomlView playTimeNode = data["totalPlayTime"]; playTimeNode) {
                 if (Optional<i64> playTimeValue = playTimeNode.value<i64>(); playTimeValue.has_value()) {
                     currentProfile.setTotalPlayTime(static_cast<u64>(*playTimeValue));
                 } else {
@@ -151,17 +143,17 @@ private:
 public:
     /**
      * @brief Constructs a new ProfileManager object.
-     * @param loggerFactory The injected logger factory.
+     * @param logger The injected logger.
      */
-    explicit ProfileManager(SharedPointer<LoggerFactory> loggerFactory):
-        logger{loggerFactory->of("ProfileManager")} {
+    explicit ProfileManager(SharedPointer<Logger> logger):
+        logger{Ops::move(logger)} {
         try {
             stdx::fs::create_directories(USERDATA_DIR);
             if (Expected<void, Error> result = loadProfile(); !result.has_value()) {
-                logger->warn("Failed to load profile during initialization!");
+                this->logger->warn("Failed to load profile during initialization!");
             }
         } catch (const FileSystemException& e) {
-            logger->warn("Failed to create directory {}: {}!", USERDATA_DIR, e.what());
+            this->logger->warn("Failed to create directory {}: {}!", USERDATA_DIR, e.what());
         }
     }
 
@@ -182,8 +174,8 @@ public:
         }
 
         try {
-            TomlTable data = marzer::toml::parse_file(PATH_SAVE_FILE);
-            
+            Toml data = Toml::parse_file(PATH_SAVE_FILE);
+
             if (!deserialize(data).has_value()) {
                 logger->error("Failed to deserialize profile data!");
                 return Unexpected(Error::DESERIALIZATION_FAILED);
@@ -208,15 +200,11 @@ public:
     [[nodiscard]]
     Expected<void, Error> saveProfile() noexcept {
         try {
-            TomlTable data;
-            data.insert("playerName", currentProfile.getPlayerName());
-            data.insert("totalPlayTime", static_cast<i64>(currentProfile.getTotalPlayTime()));
+            Toml data = Toml::table();
+            data.set("playerName", currentProfile.getPlayerName());
+            data.set("totalPlayTime", static_cast<i64>(currentProfile.getTotalPlayTime()));
 
-            OutputFileStream file{Path(PATH_SAVE_FILE)};
-            file.exceptions(IOState::STREAM_ERROR | IOState::IO_OPERATION_FAIL);
-
-            file << data;
-            file.close();
+            data.write_file(PATH_SAVE_FILE);
 
             logger->info("Profile saved successfully for '{}'!", currentProfile.getPlayerName());
             return {};
@@ -252,11 +240,11 @@ using openjuice::engine::save::ProfileManager;
 namespace stdx::fmt {
     template <>
     struct Formatter<ProfileManager::Error> {
-        static constexpr const char* parse(FormatParseContext& ctx) noexcept {
+        constexpr FormatParseContext::iterator parse(FormatParseContext& ctx) noexcept {
             return ctx.begin();
         }
 
-        static FormatContext::iterator format(ProfileManager::Error err, FormatContext& ctx) {
+        FormatContext::iterator format(ProfileManager::Error err, FormatContext& ctx) const {
             StringView name;
             switch (err) {
                 case ProfileManager::Error::DESERIALIZATION_FAILED:

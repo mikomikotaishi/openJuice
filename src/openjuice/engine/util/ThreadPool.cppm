@@ -68,10 +68,9 @@ public:
         barrier{threadCount + 1},
         ranges{threadCount + 1},
         taskCount{threadCount + 1} {
-        // Reserved up front so that no emplace_back below reallocates.
         threads.reserve(threadCount);
 
-        for (u32 i: IotaView(0u, threadCount)) {
+        for (u32 i : IotaView(0u, threadCount)) {
             threads.emplace_back([this, i] -> void {
                 while (true) {
                     barrier.arrive_and_wait();
@@ -99,7 +98,7 @@ public:
         shouldJoin = true;
         barrier.arrive_and_wait(); // signal worker threads to shut down
         barrier.arrive_and_wait(); // synchronize before joining
-        for (Thread& t: threads) {
+        for (Thread& t : threads) {
             t.join();
         }
     }
@@ -124,7 +123,7 @@ public:
      * @code
      * ThreadPool pool(4);
      * pool.execTask([&](usize start, usize end) -> void {
-     *     for (usize i: IotaView(start, end)) {
+     *     for (usize i : IotaView(start, end)) {
      *         processElement(i);
      *     }
      * }, 1000); // Process 1000 elements across 5 threads (4 workers + main)
@@ -138,13 +137,10 @@ public:
         task = Ops::forward<Fn>(query);
         usize chunk = work / taskCount;
         usize tail = work - chunk * taskCount;
-        for (u32 i: IotaView(0u, taskCount)) {
+        for (u32 i : IotaView(0u, taskCount)) {
             const usize start = i * chunk;
             const usize end = start + chunk + (i == taskCount - 1 ? tail : 0);
 
-            // Assigned even when the slice is empty. The workers read these unconditionally, so
-            // skipping an index would leave it holding the previous call's slice and run that
-            // slice a second time.
             ranges[i] = Range {
                 .start = start,
                 .end = end,

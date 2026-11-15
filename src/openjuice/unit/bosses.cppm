@@ -27,7 +27,7 @@ BEGIN_MODULE_NAMESPACE(openjuice::unit::bosses);
  *
  * The FlyingCastle class is a final class that inherits from BossEnemy and represents a specific type of boss enemy in the game.
  */
-export class FlyingCastle final: public BossEnemy {
+export class FlyingCastle final : public BossEnemy {
 private:
     static constexpr Metadata METADATA = {
         .unitKey = "CARD_UNIT_CASTLE",
@@ -55,7 +55,7 @@ public:
  *
  * The ShifuRobot class is a final class that inherits from BossEnemy and represents a specific type of boss enemy in the game.
  */
-export class ShifuRobot final: public BossEnemy {
+export class ShifuRobot final : public BossEnemy {
 private:
     static constexpr Metadata METADATA = {
         .unitKey = "CARD_UNIT_SHIFUROBOT",
@@ -83,7 +83,7 @@ public:
  *
  * The StoreManager class is a final class that inherits from BossEnemy and represents a specific type of boss enemy in the game.
  */
-export class StoreManager final: public BossEnemy {
+export class StoreManager final : public BossEnemy {
 private:
     static constexpr Metadata METADATA = {
         .unitKey = "CARD_UNIT_MANAGER",

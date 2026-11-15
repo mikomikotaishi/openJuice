@@ -32,7 +32,7 @@ BEGIN_MODULE_NAMESPACE(openjuice::card::mushroom::regular::battle);
  * The NullBattleMushroom class extends BattleMushroomCard to represent the card 
  * providing the BattleMushroomCard::Effect::NULL_BATTLE effect in the game.
  */
-export class NullBattleMushroom final: public BattleMushroomCard {
+export class NullBattleMushroom final : public BattleMushroomCard {
 public:
     static constexpr u16 ID = Ops::to_underlying(BattleMushroomCard::Effect::NULL_BATTLE); ///< The ID of this specific card
     static constexpr Card::Of CARD_TYPE = Card::Of::BATTLE; ///< The card type of this specific card
@@ -66,7 +66,7 @@ public:
  * The AttackUpMushroom class extends BattleMushroomCard to represent the card 
  * providing the BattleMushroomCard::Effect::ATTACK_UP effect in the game.
  */
-export class AttackUpMushroom final: public BattleMushroomCard {
+export class AttackUpMushroom final : public BattleMushroomCard {
 public:
     static constexpr u16 ID = Ops::to_underlying(BattleMushroomCard::Effect::ATTACK_UP); ///< The ID of this specific card
     static constexpr Card::Of CARD_TYPE = Card::Of::BATTLE; ///< The card type of this specific card
@@ -100,7 +100,7 @@ public:
  * The AttackDownMushroom class extends BattleMushroomCard to represent the card 
  * providing the BattleMushroomCard::Effect::ATTACK_DOWN effect in the game.
  */
-export class AttackDownMushroom final: public BattleMushroomCard {
+export class AttackDownMushroom final : public BattleMushroomCard {
 public:
     static constexpr u16 ID = Ops::to_underlying(BattleMushroomCard::Effect::ATTACK_DOWN); ///< The ID of this specific card
     static constexpr Card::Of CARD_TYPE = Card::Of::BATTLE; ///< The card type of this specific card
@@ -134,7 +134,7 @@ public:
  * The DefenseUpMushroom class extends BattleMushroomCard to represent the card 
  * providing the BattleMushroomCard::Effect::DEFENSE_UP effect in the game.
  */
-export class DefenseUpMushroom final: public BattleMushroomCard {
+export class DefenseUpMushroom final : public BattleMushroomCard {
 public:
     static constexpr u16 ID = Ops::to_underlying(BattleMushroomCard::Effect::DEFENSE_UP); ///< The ID of this specific card
     static constexpr Card::Of CARD_TYPE = Card::Of::BATTLE; ///< The card type of this specific card
@@ -168,7 +168,7 @@ public:
  * The DefenseDownMushroom class extends BattleMushroomCard to represent the card 
  * providing the BattleMushroomCard::Effect::DEFENSE_DOWN effect in the game.
  */
-export class DefenseDownMushroom final: public BattleMushroomCard {
+export class DefenseDownMushroom final : public BattleMushroomCard {
 public:
     static constexpr u16 ID = Ops::to_underlying(BattleMushroomCard::Effect::DEFENSE_DOWN); ///< The ID of this specific card
     static constexpr Card::Of CARD_TYPE = Card::Of::BATTLE; ///< The card type of this specific card
@@ -202,7 +202,7 @@ public:
  * The EvadeUpMushroom class extends BattleMushroomCard to represent the card 
  * providing the BattleMushroomCard::Effect::EVADE_UP effect in the game.
  */
-export class EvadeUpMushroom final: public BattleMushroomCard {
+export class EvadeUpMushroom final : public BattleMushroomCard {
 public:
     static constexpr u16 ID = Ops::to_underlying(BattleMushroomCard::Effect::EVADE_UP); ///< The ID of this specific card
     static constexpr Card::Of CARD_TYPE = Card::Of::BATTLE; ///< The card type of this specific card
@@ -236,7 +236,7 @@ public:
  * The EvadeDownMushroom class extends BattleMushroomCard to represent the card 
  * providing the BattleMushroomCard::Effect::EVADE_DOWN effect in the game.
  */
-export class EvadeDownMushroom final: public BattleMushroomCard {
+export class EvadeDownMushroom final : public BattleMushroomCard {
 public:
     static constexpr u16 ID = Ops::to_underlying(BattleMushroomCard::Effect::EVADE_DOWN); ///< The ID of this specific card
     static constexpr Card::Of CARD_TYPE = Card::Of::BATTLE; ///< The card type of this specific card
@@ -270,7 +270,7 @@ public:
  * The HealMushroom class extends BattleMushroomCard to represent the card 
  * providing the BattleMushroomCard::Effect::HEAL effect in the game.
  */
-export class HealMushroom final: public BattleMushroomCard {
+export class HealMushroom final : public BattleMushroomCard {
 public:
     static constexpr u16 ID = Ops::to_underlying(BattleMushroomCard::Effect::HEAL); ///< The ID of this specific card
     static constexpr Card::Of CARD_TYPE = Card::Of::BATTLE; ///< The card type of this specific card
@@ -304,7 +304,7 @@ public:
  * The DamageMushroom class extends BattleMushroomCard to represent the card 
  * providing the BattleMushroomCard::Effect::DAMAGE effect in the game.
  */
-export class DamageMushroom final: public BattleMushroomCard {
+export class DamageMushroom final : public BattleMushroomCard {
 public:
     static constexpr u16 ID = Ops::to_underlying(BattleMushroomCard::Effect::DAMAGE); ///< The ID of this specific card
     static constexpr Card::Of CARD_TYPE = Card::Of::BATTLE; ///< The card type of this specific card
@@ -338,7 +338,7 @@ public:
  * The RollOneMushroom class extends BattleMushroomCard to represent the card 
  * providing the BattleMushroomCard::Effect::ROLL_ONE effect in the game.
  */
-export class RollOneMushroom final: public BattleMushroomCard {
+export class RollOneMushroom final : public BattleMushroomCard {
 public:
     static constexpr u16 ID = Ops::to_underlying(BattleMushroomCard::Effect::ROLL_ONE); ///< The ID of this specific card
     static constexpr Card::Of CARD_TYPE = Card::Of::BATTLE; ///< The card type of this specific card
@@ -372,7 +372,7 @@ public:
  * The RollSixMushroom class extends BattleMushroomCard to represent the card 
  * providing the BattleMushroomCard::Effect::ROLL_SIX effect in the game.
  */
-export class RollSixMushroom final: public BattleMushroomCard {
+export class RollSixMushroom final : public BattleMushroomCard {
 public:
     static constexpr u16 ID = Ops::to_underlying(BattleMushroomCard::Effect::ROLL_SIX); ///< The ID of this specific card
     static constexpr Card::Of CARD_TYPE = Card::Of::BATTLE; ///< The card type of this specific card

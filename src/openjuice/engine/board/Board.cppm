@@ -25,6 +25,7 @@ using stdx::mem::Pointers;
 using stdx::mem::SharedPointer;
 using stdx::mem::UniquePointer;
 using stdx::ranges::IotaView;
+using stdx::ranges::Query;
 
 using openjuice::engine::board::Panel;
 
@@ -41,7 +42,7 @@ public:
     static constexpr usize GAME_MAX_WIDTH = 20; ///< Maximum game width.
     static constexpr usize GAME_MAX_HEIGHT = 20; ///< Maximum game height.
 
-    using GameBoard = Array<Array<UniquePointer<Panel>, GAME_MAX_WIDTH>, GAME_MAX_HEIGHT>;
+    using Representation = Array<Array<UniquePointer<Panel>, GAME_MAX_WIDTH>, GAME_MAX_HEIGHT>;
 
     /**
      * @class Info
@@ -148,9 +149,25 @@ public:
          * @param panels The home panels for each player
          * @param events The field events for the board
          */
-        constexpr Info(u32 id, StringView name, Path path, u8 width, u8 height, u8 bossId, const HomePanels& panels, const FieldEvents& events):
-            path{path}, name{String(name)}, homePanels{panels}, fieldEvents{events}, id{id},
-            bossId{bossId}, width{width}, height{height} {}
+        constexpr Info(
+            u32 id,
+            StringView name,
+            Path path,
+            u8 width,
+            u8 height,
+            u8 bossId,
+            const HomePanels& panels,
+            const FieldEvents& events
+        ):
+            path{path},
+            name{String(name)},
+            homePanels{panels},
+            fieldEvents{events},
+            id{id},
+            bossId{bossId},
+            width{width},
+            height{height}
+            {}
 
         /**
          * @brief Destructor
@@ -191,18 +208,17 @@ private:
     public:
         /**
          * @brief Construct a new Graph object.
-         * @param gameboard The GameBoard to initialize the Graph with.
+         * @param gameboard The Representation to initialize the Graph with.
          */
-        explicit Graph(const GameBoard& gameboard) {
-            for (const Array<UniquePointer<Panel>, GAME_MAX_WIDTH>& row: gameboard) {
-                for (const UniquePointer<Panel>& panel: row) {
-                    if (panel != nullptr) {
-                        for (usize i: IotaView(0uz, DIRECTION_OFFSETS.size())) {
-                            SharedPointer<Panel> neighbor = panel->getNeighbor(static_cast<Panel::Direction>(i));
-                            if (neighbor != nullptr) {
-                                addEdge(SharedPointer<Panel>(panel.get()), neighbor);
-                            }
-                        }
+        explicit Graph(const Representation& gameboard) {
+            Query panels = Query(gameboard)
+                .join()
+                .filter([](const UniquePointer<Panel>& panel) -> bool { return panel != nullptr; });
+            for (const UniquePointer<Panel>& panel : panels) {
+                for (usize i : IotaView(0uz, DIRECTION_OFFSETS.size())) {
+                    SharedPointer<Panel> neighbor = panel->getNeighbor(static_cast<Panel::Direction>(i));
+                    if (neighbor != nullptr) {
+                        addEdge(SharedPointer<Panel>(panel.get()), neighbor);
                     }
                 }
             }
@@ -241,7 +257,7 @@ private:
                     ? adjList.at(current)
                     : reverseAdjList.at(current);
 
-                for (const SharedPointer<Panel>& neighbor: neighbors) {
+                for (const SharedPointer<Panel>& neighbor : neighbors) {
                     if (!visited.at(neighbor)) {
                         visited.at(neighbor) = true;
                     }
@@ -253,7 +269,7 @@ private:
         }
     };
 
-    GameBoard gameBoard; ///< The game board represented as a 2D array of panels.
+    Representation gameBoard; ///< The game board represented as a 2D array of panels.
     Info::HomePanels homePanels; ///< The home panels for each player.
     UniquePointer<Graph> graph; ///< Internal graph representation for pathfinding.
     u8 width; ///< The width of the board.
@@ -264,8 +280,7 @@ public:
      * @param id The ID of the Board to construct.
      */
     explicit Board(SharedPointer<Info> data):
-        homePanels{data->getHomePanels()},
-        width{data->getWidth()}, height{data->getHeight()} {
+        homePanels{data->getHomePanels()}, width{data->getWidth()}, height{data->getHeight()} {
         // need to initialize gameBoard...
 
         // Initialize the graph after the game board is set up

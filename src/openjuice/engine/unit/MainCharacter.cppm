@@ -25,7 +25,7 @@ BEGIN_MODULE_NAMESPACE(openjuice::engine::unit);
  *
  * The MainCharacter abstract class extends the Playable abstract class and represents a main character unit with a specific recovery attribute.
  */
-export class MainCharacter: public Playable {
+export class MainCharacter : public Playable {
 public:
     /**
      * @enum Difficulty
@@ -34,7 +34,7 @@ public:
      * The Difficulty enumeration defines the number of stars of difficulty
      * a character is rated.
      */
-    enum class Difficulty: u8 {
+    enum class Difficulty : u8 {
         ONE = 1, ///< Difficulty of level 1
         TWO = 2, ///< Difficulty of level 2
         THREE = 3, ///< Difficulty of level 3

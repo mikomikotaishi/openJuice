@@ -31,7 +31,7 @@ BEGIN_MODULE_NAMESPACE(openjuice::card::standard::expansion);
  *
  * The LongDistanceShot class extends both BoostCard and StandardCard to represent the card "Long-Distance Shot" in the game.
  */
-export class LongDistanceShot final: public BoostCard, public StandardCard {
+export class LongDistanceShot final : public BoostCard, public StandardCard {
 private:
     static constexpr Metadata METADATA = {
         .cardKey = "CARD_BOOST_LONGSHOT",
@@ -69,7 +69,7 @@ public:
  *
  * The StiffCrystal class extends both BoostCard and StandardCard to represent the card "Stiff Crystal" in the game.
  */
-export class StiffCrystal final: public BoostCard, public StandardCard {
+export class StiffCrystal final : public BoostCard, public StandardCard {
 private:
     static constexpr Metadata METADATA = {
         .cardKey = "CARD_BOOST_STIFFCRYSTAL",
@@ -107,7 +107,7 @@ public:
  *
  * The Extend class extends both BoostCard and StandardCard to represent the card "Extend" in the game.
  */
-export class Extend final: public BoostCard, public StandardCard {
+export class Extend final : public BoostCard, public StandardCard {
 private:
     static constexpr Metadata METADATA = {
         .cardKey = "CARD_BOOST_EXTEND",
@@ -145,7 +145,7 @@ public:
  *
  * The PrincesssPrivilege class extends both BoostCard and StandardCard to represent the card "Princess's Privilege" in the game.
  */
-export class PrincesssPrivilege final: public BoostCard, public StandardCard {
+export class PrincesssPrivilege final : public BoostCard, public StandardCard {
 private:
     static constexpr Metadata METADATA = {
         .cardKey = "CARD_BOOST_PRINCESS",
@@ -183,7 +183,7 @@ public:
  *
  * The BigMagnum class extends both BattleCard and StandardCard to represent the card "Big Magnum" in the game.
  */
-export class BigMagnum final: public BattleCard, public StandardCard {
+export class BigMagnum final : public BattleCard, public StandardCard {
 private:
     static constexpr Metadata METADATA = {
         .cardKey = "CARD_BATTLE_BIGMAGNUM",
@@ -221,7 +221,7 @@ public:
  *
  * The Shield class extends both BattleCard and StandardCard to represent the card "Shield" in the game.
  */
-export class Shield final: public BattleCard, public StandardCard {
+export class Shield final : public BattleCard, public StandardCard {
 private:
     static constexpr Metadata METADATA = {
         .cardKey = "CARD_BATTLE_SHIELD",
@@ -259,7 +259,7 @@ public:
  *
  * The ReverseAttributeField class extends both BattleCard and StandardCard to represent the card "Reverse Attribute Field" in the game.
  */
-export class ReverseAttributeField final: public BattleCard, public StandardCard {
+export class ReverseAttributeField final : public BattleCard, public StandardCard {
 private:
     static constexpr Metadata METADATA = {
         .cardKey = "CARD_BATTLE_REVERSE",
@@ -297,7 +297,7 @@ public:
  *
  * The PiggyBank class extends both TrapCard and StandardCard to represent the card "Piggy Bank" in the game.
  */
-export class PiggyBank final: public TrapCard, public StandardCard {
+export class PiggyBank final : public TrapCard, public StandardCard {
 private:
     static constexpr Metadata METADATA = {
         .cardKey = "CARD_TRAP_PIGGYBANK",
@@ -335,7 +335,7 @@ public:
  *
  * The Invasion class extends both TrapCard and StandardCard to represent the card "Invasion" in the game.
  */
-export class Invasion final: public TrapCard, public StandardCard {
+export class Invasion final : public TrapCard, public StandardCard {
 private:
     static constexpr Metadata METADATA = {
         .cardKey = "CARD_TRAP_INVASION",
@@ -373,7 +373,7 @@ public:
  *
  * The GoAway class extends both TrapCard and StandardCard to represent the card "Go Away" in the game.
  */
-export class GoAway final: public TrapCard, public StandardCard {
+export class GoAway final : public TrapCard, public StandardCard {
 private:
     static constexpr Metadata METADATA = {
         .cardKey = "CARD_TRAP_GOAWAY",
@@ -411,7 +411,7 @@ public:
  *
  * The Heat300 class extends both TrapCard and StandardCard to represent the card "Heat 300%" in the game.
  */
-export class Heat300 final: public TrapCard, public StandardCard {
+export class Heat300 final : public TrapCard, public StandardCard {
 private:
     static constexpr Metadata METADATA = {
         .cardKey = "CARD_TRAP_HEAT300",
@@ -449,7 +449,7 @@ public:
  *
  * The TragedyInTheDeadOfNight class extends both TrapCard and StandardCard to represent the card "Tragedy in the Dead of Night" in the game.
  */
-export class TragedyInTheDeadOfNight final: public TrapCard, public StandardCard {
+export class TragedyInTheDeadOfNight final : public TrapCard, public StandardCard {
 private:
     static constexpr Metadata METADATA = {
         .cardKey = "CARD_TRAP_TRAGEDY",
@@ -487,7 +487,7 @@ public:
  *
  * The Exchange class extends both TrapCard and StandardCard to represent the card "Exchange" in the game.
  */
-export class Exchange final: public TrapCard, public StandardCard {
+export class Exchange final : public TrapCard, public StandardCard {
 private:
     static constexpr Metadata METADATA = {
         .cardKey = "CARD_TRAP_EXCHANGE",
@@ -525,7 +525,7 @@ public:
  *
  * The Flamethrower class extends both TrapCard and StandardCard to represent the card "Flamethrower" in the game.
  */
-export class Flamethrower final: public TrapCard, public StandardCard {
+export class Flamethrower final : public TrapCard, public StandardCard {
 private:
     static constexpr Metadata METADATA = {
         .cardKey = "CARD_TRAP_FLAMETHROWER",
@@ -563,7 +563,7 @@ public:
  *
  * The ForTheFutureOfTheToyStore class extends both TrapCard and StandardCard to represent the card "For the Future of the Toy Store" in the game.
  */
-export class ForTheFutureOfTheToyStore final: public TrapCard, public StandardCard {
+export class ForTheFutureOfTheToyStore final : public TrapCard, public StandardCard {
 private:
     static constexpr Metadata METADATA = {
         .cardKey = "CARD_TRAP_TOYSTORE",
@@ -601,7 +601,7 @@ public:
  *
  * The CloudOfSeagulls class extends both EventCard and StandardCard to represent the card "Cloud of Seagulls" in the game.
  */
-export class CloudOfSeagulls final: public EventCard, public StandardCard {
+export class CloudOfSeagulls final : public EventCard, public StandardCard {
 private:
     static constexpr Metadata METADATA = {
         .cardKey = "CARD_EVENT_SEAGULLS",
@@ -639,7 +639,7 @@ public:
  *
  * The WeAreWaruda class extends both EventCard and StandardCard to represent the card "We Are Waruda" in the game.
  */
-export class WeAreWaruda final: public EventCard, public StandardCard {
+export class WeAreWaruda final : public EventCard, public StandardCard {
 private:
     static constexpr Metadata METADATA = {
         .cardKey = "CARD_EVENT_WARUDA",
@@ -677,7 +677,7 @@ public:
  *
  * The Dinner class extends both EventCard and StandardCard to represent the card "Dinner" in the game.
  */
-export class Dinner final: public EventCard, public StandardCard {
+export class Dinner final : public EventCard, public StandardCard {
 private:
     static constexpr Metadata METADATA = {
         .cardKey = "CARD_EVENT_DINNER",
@@ -715,7 +715,7 @@ public:
  *
  * The SuperAllOutMode class extends both EventCard and StandardCard to represent the card "Super All-Out Mode" in the game.
  */
-export class SuperAllOutMode final: public EventCard, public StandardCard {
+export class SuperAllOutMode final : public EventCard, public StandardCard {
 private:
     static constexpr Metadata METADATA = {
         .cardKey = "CARD_EVENT_ALLOUTMODE",
@@ -755,7 +755,7 @@ public:
  *
  * The ForcedRevival class extends both EventCard and StandardCard to represent the card "Forced Revival" in the game.
  */
-export class ForcedRevival final: public EventCard, public StandardCard {
+export class ForcedRevival final : public EventCard, public StandardCard {
 private:
     static constexpr Metadata METADATA = {
         .cardKey = "CARD_EVENT_FORCEDREVIVAL",
@@ -793,7 +793,7 @@ public:
  *
  * The OhMyFriend class extends both EventCard and StandardCard to represent the card "Oh My Friend" in the game.
  */
-export class OhMyFriend final: public EventCard, public StandardCard {
+export class OhMyFriend final : public EventCard, public StandardCard {
 private:
     static constexpr Metadata METADATA = {
         .cardKey = "CARD_EVENT_OHMYFRIEND",
@@ -830,7 +830,7 @@ public:
  *
  * The SealedGuardian class extends both EventCard and StandardCard to represent the card "Sealed Guardian" in the game.
  */
-export class SealedGuardian final: public EventCard, public StandardCard {
+export class SealedGuardian final : public EventCard, public StandardCard {
 private:
     static constexpr Metadata METADATA = {
         .cardKey = "CARD_BOOST_LONGSHOT",

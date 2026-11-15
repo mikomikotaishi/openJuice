@@ -29,7 +29,6 @@ using stdx::mem::Pointers;
 using stdx::mem::SharedPointer;
 using stdx::time::Milliseconds;
 using stdx::util::logging::Logger;
-using stdx::util::logging::LoggerFactory;
 
 using openjuice::engine::board::Board;
 using openjuice::engine::entity::Combatant;
@@ -53,10 +52,21 @@ public:
     static constexpr u8 MAX_PLAYERS = Board::Info::MAX_PLAYERS; ///< Maximum number of players.
 
     /**
-     * @enum Phase
-     * @brief Enumeration of game phases
+     * @enum Mode
+     * @brief Game modes
      */
-    enum class Phase: u8 {
+    enum class Mode {
+        NORMAL, ///< The Normal game mode
+        CO_OP, ///< The Co-op game mode
+        BOUNTY_HUNT, ///< The Bounty Hunt game mode
+    };
+
+
+    /**
+     * @enum Phase
+     * @brief Game phases
+     */
+    enum class Phase : u8 {
         SETUP, ///< Initial game setup
         PLAYER_TURN, ///< Player taking their turn
         BATTLE_PHASE, ///< Battle in progress
@@ -76,6 +86,7 @@ private:
     Milliseconds deltaTime; ///< Delta time
     SharedPointer<Combatant> activeBattleAttacker; ///< Battle attacker
     SharedPointer<Combatant> activeBattleDefender; ///< Battle defender
+    Mode mode = Mode::NORMAL; ///< The game mode
     Phase currentPhase = Phase::SETUP; ///< Current phase
     u8 currentPlayerIndex = 0; ///< Current player index
     u8 chapterNumber = 1; ///< Chapter number
@@ -86,7 +97,7 @@ private:
      * @brief Puts every player slot back to a freshly created player with no character assigned.
      */
     void resetPlayers() {
-        for (SharedPointer<Player> p: players) {
+        for (SharedPointer<Player> p : players) {
             p = Pointers::shared<Player>();
         }
     }
@@ -117,21 +128,21 @@ private:
             case Phase::PAUSED:
                 return "Paused";
         }
-        Ops::unreachable();
+        System::unreachable();
     }
 public:
     /**
      * @brief Constructor for the Game class.
-     * @param loggerFactory The injected logger factory.
+     * @param logger The injected logger.
      * @param settings The injected settings service, used to determine the frame delta-time.
      */
-    Game(SharedPointer<LoggerFactory> loggerFactory, SharedPointer<SettingsService> settings):
-        logger{loggerFactory->of("Game")},
+    Game(SharedPointer<Logger> logger, SharedPointer<SettingsService> settings):
+        logger{Ops::move(logger)},
         deltaTime{settings->getDeltaTime()} {
         resetPlayers();
 
         #ifndef NDEBUG
-        logger->debug("Created Game!");
+        this->logger->debug("Created Game!");
         #endif
     }
 
@@ -362,11 +373,11 @@ using openjuice::engine::game::Game;
 namespace stdx::fmt {
     template <>
     struct Formatter<Game::Phase> {
-        static constexpr const char* parse(FormatParseContext& ctx) noexcept {
+        constexpr FormatParseContext::iterator parse(FormatParseContext& ctx) noexcept {
             return ctx.begin();
         }
 
-        static FormatContext::iterator format(Game::Phase phase, FormatContext& ctx) {
+        FormatContext::iterator format(Game::Phase phase, FormatContext& ctx) const {
             return format_to(ctx.out(), "{}", Game::phaseName(phase));
         }
     };

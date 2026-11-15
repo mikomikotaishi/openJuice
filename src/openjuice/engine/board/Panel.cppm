@@ -37,7 +37,7 @@ public:
      *
      * The Direction enumeration defines the four cardinal directions.
      */
-    enum class Direction: u8 {
+    enum class Direction : u8 {
         UP = 0, ///< Up direction
         LEFT = 1, ///< Left direction
         RIGHT = 2, ///< Right direction
@@ -50,7 +50,7 @@ public:
      *
      * The Of enumeration defines the types of panels in the game.
      */
-    enum class Of: u8 {
+    enum class Of : u8 {
         HOME, ///< 0 - Home panel - level up on achieving norma and heal 1 HP
         NEUTRAL, ///< 1 - Nothing happens
         BONUS, ///< 2 - Roll to gain star amount multiplied by level
@@ -163,11 +163,11 @@ using openjuice::engine::board::Panel;
 namespace stdx::fmt {
     template <>
     struct Formatter<Panel::Direction> {
-        static constexpr const char* parse(FormatParseContext& ctx) noexcept {
+        constexpr FormatParseContext::iterator parse(FormatParseContext& ctx) noexcept {
             return ctx.begin();
         }
 
-        static FormatContext::iterator format(Panel::Direction dir, FormatContext& ctx) {
+        FormatContext::iterator format(Panel::Direction dir, FormatContext& ctx) const {
             StringView name;
             switch (dir) {
                 case Panel::Direction::UP:
@@ -189,11 +189,11 @@ namespace stdx::fmt {
 
     template <>
     struct Formatter<Panel::Of> {
-        static constexpr const char* parse(FormatParseContext& ctx) noexcept {
+        constexpr FormatParseContext::iterator parse(FormatParseContext& ctx) noexcept {
             return ctx.begin();
         }
 
-        static FormatContext::iterator format(Panel::Of type, FormatContext& ctx) {
+        FormatContext::iterator format(Panel::Of type, FormatContext& ctx) const {
             StringView name;
             switch (type) {
                 case Panel::Of::HOME:

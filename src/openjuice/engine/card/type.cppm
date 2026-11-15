@@ -27,7 +27,7 @@ BEGIN_MODULE_NAMESPACE(openjuice::engine::card::type);
  * 
  * The Banner abstract class extends the Card abstract class and represents a banner card with specific attributes.
  */
-export class BannerCard: virtual public Card {
+export class BannerCard : virtual public Card {
 protected:
     virtual ~BannerCard() = default;
 };
@@ -39,7 +39,7 @@ protected:
  * 
  * The BattleCard abstract class extends the Card abstract class and represents a battle card with specific attributes.
  */
-export class BattleCard: virtual public Card {
+export class BattleCard : virtual public Card {
 protected:
     virtual ~BattleCard() = default;
 };
@@ -51,7 +51,7 @@ protected:
  *
  * The BoostCard abstract class extends the Card abstract class and represents a Boost card with specific attributes.
  */
-export class BoostCard: virtual public Card {
+export class BoostCard : virtual public Card {
 protected:
     virtual ~BoostCard() = default;
 };
@@ -63,7 +63,7 @@ protected:
  *
  * The EventCard abstract class extends the Card abstract class and represents an Event card with specific attributes.
  */
-export class EventCard: virtual public Card {
+export class EventCard : virtual public Card {
 protected:
     virtual ~EventCard() = default;
 };
@@ -75,7 +75,7 @@ protected:
  *
  * The GiftCard abstract class extends the Card abstract class and represents a Gift card with specific attributes.
  */
-export class GiftCard: virtual public Card {
+export class GiftCard : virtual public Card {
 protected:
     virtual ~GiftCard() = default;
 };
@@ -87,7 +87,7 @@ protected:
  * 
  * The TrapCard abstract class extends the Card abstract class and represents a Trap card with specific attributes.
  */
-export class TrapCard: virtual public Card {
+export class TrapCard : virtual public Card {
 protected:
     virtual ~TrapCard() = default;
 };

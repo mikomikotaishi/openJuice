@@ -32,7 +32,7 @@ BEGIN_MODULE_NAMESPACE(openjuice::card::mushroom::regular::boost);
  * The NullBoostMushroom class extends BoostMushroomCard to represent the card 
  * providing the BoostMushroomCard::Effect::NULL_BOOST effect in the game.
  */
-export class NullBoostMushroom final: public BoostMushroomCard {
+export class NullBoostMushroom final : public BoostMushroomCard {
 public:
     static constexpr u16 ID = Ops::to_underlying(BoostMushroomCard::Effect::NULL_BOOST); ///< The ID of this specific card
     static constexpr Card::Of CARD_TYPE = Card::Of::BOOST; ///< The card type of this specific card
@@ -66,7 +66,7 @@ public:
  * The MoveUpMushroom class extends BoostMushroomCard to represent the card 
  * providing the BoostMushroomCard::Effect::MOVE_UP effect in the game.
  */
-export class MoveUpMushroom final: public BoostMushroomCard {
+export class MoveUpMushroom final : public BoostMushroomCard {
 public:
     static constexpr u16 ID = Ops::to_underlying(BoostMushroomCard::Effect::MOVE_UP); ///< The ID of this specific card
     static constexpr Card::Of CARD_TYPE = Card::Of::BOOST; ///< The card type of this specific card
@@ -100,7 +100,7 @@ public:
  * The MoveDownMushroom class extends BoostMushroomCard to represent the card 
  * providing the BoostMushroomCard::Effect::MOVE_DOWN effect in the game.
  */
-export class MoveDownMushroom final: public BoostMushroomCard {
+export class MoveDownMushroom final : public BoostMushroomCard {
 public:
     static constexpr u16 ID = Ops::to_underlying(BoostMushroomCard::Effect::MOVE_DOWN); ///< The ID of this specific card
     static constexpr Card::Of CARD_TYPE = Card::Of::BOOST; ///< The card type of this specific card
@@ -134,7 +134,7 @@ public:
  * The GainStarsMushroom class extends BoostMushroomCard to represent the card 
  * providing the BoostMushroomCard::Effect::GAIN_STARS effect in the game.
  */
-export class GainStarsMushroom final: public BoostMushroomCard {
+export class GainStarsMushroom final : public BoostMushroomCard {
 public:
     static constexpr u16 ID = Ops::to_underlying(BoostMushroomCard::Effect::GAIN_STARS); ///< The ID of this specific card
     static constexpr Card::Of CARD_TYPE = Card::Of::BOOST; ///< The card type of this specific card
@@ -168,7 +168,7 @@ public:
  * The LoseStarsMushroom class extends BoostMushroomCard to represent the card 
  * providing the BoostMushroomCard::Effect::LOSE_STARS effect in the game.
  */
-export class LoseStarsMushroom final: public BoostMushroomCard {
+export class LoseStarsMushroom final : public BoostMushroomCard {
 public:
     static constexpr u16 ID = Ops::to_underlying(BoostMushroomCard::Effect::LOSE_STARS); ///< The ID of this specific card
     static constexpr Card::Of CARD_TYPE = Card::Of::BOOST; ///< The card type of this specific card
@@ -202,7 +202,7 @@ public:
  * The HealthUpMushroom class extends BoostMushroomCard to represent the card 
  * providing the BoostMushroomCard::Effect::HEALTH_UP effect in the game.
  */
-export class HealthUpMushroom final: public BoostMushroomCard {
+export class HealthUpMushroom final : public BoostMushroomCard {
 public:
     static constexpr u16 ID = Ops::to_underlying(BoostMushroomCard::Effect::HEALTH_UP); ///< The ID of this specific card
     static constexpr Card::Of CARD_TYPE = Card::Of::BOOST; ///< The card type of this specific card
@@ -236,7 +236,7 @@ public:
  * The HealthDownMushroom class extends BoostMushroomCard to represent the card 
  * providing the BoostMushroomCard::Effect::HEALTH_DOWN effect in the game.
  */
-export class HealthDownMushroom final: public BoostMushroomCard {
+export class HealthDownMushroom final : public BoostMushroomCard {
 public:
     static constexpr u16 ID = Ops::to_underlying(BoostMushroomCard::Effect::HEALTH_DOWN); ///< The ID of this specific card
     static constexpr Card::Of CARD_TYPE = Card::Of::BOOST; ///< The card type of this specific card
@@ -270,7 +270,7 @@ public:
  * The FrostwalkerMushroom class extends BoostMushroomCard to represent the card 
  * providing the BoostMushroomCard::Effect::FROSTWALKER effect in the game.
  */
-export class FrostwalkerMushroom final: public BoostMushroomCard {
+export class FrostwalkerMushroom final : public BoostMushroomCard {
 public:
     static constexpr u16 ID = Ops::to_underlying(BoostMushroomCard::Effect::FROSTWALKER); ///< The ID of this specific card
     static constexpr Card::Of CARD_TYPE = Card::Of::BOOST; ///< The card type of this specific card
@@ -304,7 +304,7 @@ public:
  * The WarpMushroom class extends BoostMushroomCard to represent the card 
  * providing the BoostMushroomCard::Effect::WARP effect in the game.
  */
-export class WarpMushroom final: public BoostMushroomCard {
+export class WarpMushroom final : public BoostMushroomCard {
 public:
     static constexpr u16 ID = Ops::to_underlying(BoostMushroomCard::Effect::WARP); ///< The ID of this specific card
     static constexpr Card::Of CARD_TYPE = Card::Of::BOOST; ///< The card type of this specific card
@@ -338,7 +338,7 @@ public:
  * The ConfusionMushroom class extends BoostMushroomCard to represent the card 
  * providing the BoostMushroomCard::Effect::CONFUSION effect in the game.
  */
-export class ConfusionMushroom final: public BoostMushroomCard {
+export class ConfusionMushroom final : public BoostMushroomCard {
 public:
     static constexpr u16 ID = Ops::to_underlying(BoostMushroomCard::Effect::CONFUSION); ///< The ID of this specific card
     static constexpr Card::Of CARD_TYPE = Card::Of::BOOST; ///< The card type of this specific card
@@ -372,7 +372,7 @@ public:
  * The DrawMushroom class extends BoostMushroomCard to represent the card 
  * providing the BoostMushroomCard::Effect::DRAW effect in the game.
  */
-export class DrawMushroom final: public BoostMushroomCard {
+export class DrawMushroom final : public BoostMushroomCard {
 public:
     static constexpr u16 ID = Ops::to_underlying(BoostMushroomCard::Effect::DRAW); ///< The ID of this specific card
     static constexpr Card::Of CARD_TYPE = Card::Of::BOOST; ///< The card type of this specific card
@@ -406,7 +406,7 @@ public:
  * The DiscardMushroom class extends BoostMushroomCard to represent the card 
  * providing the BoostMushroomCard::Effect::DISCARD effect in the game.
  */
-export class DiscardMushroom final: public BoostMushroomCard {
+export class DiscardMushroom final : public BoostMushroomCard {
 public:
     static constexpr u16 ID = Ops::to_underlying(BoostMushroomCard::Effect::DISCARD); ///< The ID of this specific card
     static constexpr Card::Of CARD_TYPE = Card::Of::BOOST; ///< The card type of this specific card
@@ -440,7 +440,7 @@ public:
  * The WinMushroom class extends BoostMushroomCard to represent the card 
  * providing the BoostMushroomCard::Effect::WIN effect in the game.
  */
-export class WinMushroom final: public BoostMushroomCard {
+export class WinMushroom final : public BoostMushroomCard {
 public:
     static constexpr u16 ID = Ops::to_underlying(BoostMushroomCard::Effect::WIN); ///< The ID of this specific card
     static constexpr Card::Of CARD_TYPE = Card::Of::BOOST; ///< The card type of this specific card

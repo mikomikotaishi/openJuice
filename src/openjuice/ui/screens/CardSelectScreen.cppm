@@ -3,7 +3,7 @@
  * @module openjuice.ui.screens:CardSelectScreen
  * @brief Definition of the CardSelectScreen class.
  *
- * This file contains the definition of the CardSelectScreen class.
+ * This is the card selection screen, in singleplayer and multiplayer.
  */
 
 module;
@@ -36,7 +36,7 @@ BEGIN_MODULE_NAMESPACE(openjuice::ui::screens);
  * @brief Card selection screen implementation
  * @extends Screen
  */
-export class CardSelectScreen final: public Screen {
+export class CardSelectScreen final : public Screen {
 private:
     [[maybe_unused]]
     bool initialized = false; ///< Whether the screen has been initialized

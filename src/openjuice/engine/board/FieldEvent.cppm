@@ -30,7 +30,7 @@ public:
      *
      * The Of enumeration defines the types of cards in the game.
      */
-    enum class Of: u8 {
+    enum class Of : u8 {
         // Standard
         AIR_RAID, ///< All takes 1 damage at beginning of Chapter (every 5 chapters)
         AMPLIFY, ///< All units randomly receive a bonus stat for 2 Chapters (every 6 chapters)
@@ -68,7 +68,7 @@ public:
      *
      * The Trigger enumeration defines how the field event is triggered in the game.
      */
-    enum class Trigger: u8 {
+    enum class Trigger : u8 {
         NONE, ///< Empty
         DEFAULT, ///< Default field event for a map
         RANDOM, ///< Random non-duplicate field
@@ -285,11 +285,11 @@ using openjuice::engine::board::FieldEvent;
 namespace stdx::fmt {
     template <>
     struct Formatter<FieldEvent::Of> {
-        static constexpr const char* parse(FormatParseContext& ctx) {
+        constexpr FormatParseContext::iterator parse(FormatParseContext& ctx) {
             return ctx.begin();
         }
 
-        static FormatContext::iterator format(FieldEvent::Of type, FormatContext& ctx) {
+        FormatContext::iterator format(FieldEvent::Of type, FormatContext& ctx) const {
             StringView name;
             switch (type) {
                 // Standard

@@ -32,7 +32,7 @@ BEGIN_MODULE_NAMESPACE(openjuice::card::mushroom::legendary);
  * The LegendaryStarsMushroom class extends LegendaryMushroomCard to represent the card 
  * providing the LegendaryMushroomCard::Effect::STARS effect in the game.
  */
-export class LegendaryStarsMushroom final: public LegendaryMushroomCard {
+export class LegendaryStarsMushroom final : public LegendaryMushroomCard {
 public:
     static constexpr u16 ID = Ops::to_underlying(LegendaryMushroomCard::Effect::STARS); ///< The ID of this specific card
     static constexpr Card::Of CARD_TYPE = Card::Of::GIFT; ///< The card type of this specific card
@@ -66,7 +66,7 @@ public:
  * The LegendaryWinsMushroom class extends LegendaryMushroomCard to represent the card 
  * providing the LegendaryMushroomCard::Effect::WINS effect in the game.
  */
-export class LegendaryWinsMushroom final: public LegendaryMushroomCard {
+export class LegendaryWinsMushroom final : public LegendaryMushroomCard {
 public:
     static constexpr u16 ID = Ops::to_underlying(LegendaryMushroomCard::Effect::WINS); ///< The ID of this specific card
     static constexpr Card::Of CARD_TYPE = Card::Of::GIFT; ///< The card type of this specific card

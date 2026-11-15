@@ -52,8 +52,8 @@ private:
      * @param language The language for which to load the blacklist.
      */
     void loadBlacklist() {
-        logger->info("Loading blacklist for language {}...", language);
-        String filename = Ops::fmt(PATH_BLACKLIST_FILE, SettingsService::languageToCode(language));
+        logger->info("Loading blacklist for language {:s}...", language);
+        String filename = Ops::fmt(PATH_BLACKLIST_FILE, language);
         blacklist.clear();
         Scanner file(filename);
         
@@ -101,7 +101,7 @@ public:
         static RE2::Options options;
         options.set_case_sensitive(false);
         String censoredMessage = String(message);
-        for (const String& word: blacklist) {
+        for (const String& word : blacklist) {
             String pattern = Ops::fmt("\\b{}\\b", word);
             RE2 regex(pattern, options);
             String replacement(word.length(), censorChar);

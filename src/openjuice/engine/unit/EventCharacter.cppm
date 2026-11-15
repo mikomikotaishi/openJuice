@@ -25,7 +25,7 @@ BEGIN_MODULE_NAMESPACE(openjuice::engine::unit);
  *
  * The EventCharacter abstract class extends the Playable abstract class and represents a main character unit with a specific recovery attribute.
  */
-export class EventCharacter: public Playable {
+export class EventCharacter : public Playable {
 public:
     /**
      * @brief Constructor to initialize a EventCharacter object.

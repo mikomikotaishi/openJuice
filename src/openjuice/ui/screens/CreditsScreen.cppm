@@ -3,7 +3,7 @@
  * @module openjuice.ui.screens:CreditsScreen
  * @brief Definition of the CreditsScreen class.
  *
- * This file contains the definition of the CreditsScreen class.
+ * This is the credits screen.
  */
 
 module;
@@ -36,7 +36,7 @@ BEGIN_MODULE_NAMESPACE(openjuice::ui::screens);
  * @brief Credits screen implementation
  * @extends Screen
  */
-export class CreditsScreen final: public Screen {
+export class CreditsScreen final : public Screen {
 private:
     [[maybe_unused]]
     bool initialized = false; ///< Whether the screen has been initialized

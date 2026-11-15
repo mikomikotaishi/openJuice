@@ -40,7 +40,7 @@ public:
      * @enum SecondaryType
      * @brief The secondary type, used to specify to the factory what the ID is in relation to.
      */
-    enum class SecondaryType: u8 {
+    enum class SecondaryType : u8 {
         STANDARD, ///< A BossCard of standard variety
         HYPER, ///< A BossCard of hyper variety
     };
@@ -53,7 +53,7 @@ private:
             case BossCardFactory::SecondaryType::HYPER:
                 return "Hyper";
         }
-        Ops::unreachable();
+        System::unreachable();
     }
 public:
     BossCardFactory() = delete("BossCardFactory is a utility class and cannot be instantiated.");
@@ -376,7 +376,7 @@ public:
                         return nullopt;
                 }
         }
-        Ops::unreachable();
+        System::unreachable();
     }
 };
 
@@ -387,11 +387,11 @@ using openjuice::card::BossCardFactory;
 namespace stdx::fmt {
     template <>
     struct Formatter<BossCardFactory::SecondaryType> {
-        static constexpr const char* parse(FormatParseContext& ctx) noexcept {
+        constexpr FormatParseContext::iterator parse(FormatParseContext& ctx) noexcept {
             return ctx.begin();
         }
 
-        static FormatContext::iterator format(BossCardFactory::SecondaryType type, FormatContext& ctx) {
+        FormatContext::iterator format(BossCardFactory::SecondaryType type, FormatContext& ctx) const {
             StringView name;
             switch (type) {
                 case BossCardFactory::SecondaryType::STANDARD:

@@ -27,7 +27,7 @@ BEGIN_MODULE_NAMESPACE(openjuice::engine::card::spawn);
  * 
  * The BossCard abstract class extends the Card abstract class and represents a Boss card with specific attributes.
  */
-export class BossCard: virtual public Card {
+export class BossCard : virtual public Card {
 protected:
     virtual ~BossCard() = default;
 };
@@ -39,7 +39,7 @@ protected:
  * 
  * The BountyHuntCard abstract class extends the Card abstract class and represents a Bounty Hunt card with specific attributes.
  */
-export class BountyHuntCard: virtual public Card {
+export class BountyHuntCard : virtual public Card {
 protected:
     virtual ~BountyHuntCard() = default;
 };
@@ -51,7 +51,7 @@ protected:
  * 
  * The CharacterSpecificCard abstract class extends the Card abstract class and represents a Hyper card with specific attributes.
  */
-export class CharacterSpecificCard: virtual public Card {
+export class CharacterSpecificCard : virtual public Card {
 protected:
     virtual ~CharacterSpecificCard() = default;
 };
@@ -63,7 +63,7 @@ protected:
  * 
  * The CoopCard abstract class extends the Card abstract class and represents a Co-op card with specific attributes.
  */
-export class CoopCard: virtual public Card {
+export class CoopCard : virtual public Card {
 protected:
     virtual ~CoopCard() = default;
 };
@@ -75,7 +75,7 @@ protected:
  * 
  * The GenericCard abstract class extends the Card abstract class and represents a Generic (placeholder) card.
  */
-export class GenericCard: virtual public Card {
+export class GenericCard : virtual public Card {
 protected:
     virtual ~GenericCard() = default;
 };
@@ -87,7 +87,7 @@ protected:
  * 
  * The HyperCard abstract class extends the Card abstract class and represents a Hyper card with specific attributes.
  */
-export class HyperCard: virtual public Card {
+export class HyperCard : virtual public Card {
 protected:
     virtual ~HyperCard() = default;
 };
@@ -99,7 +99,7 @@ protected:
  * 
  * The MushroomCard abstract class extends the Card abstract class and represents a Mushroom card with specific attributes.
  */
-export class MushroomCard: virtual public Card {
+export class MushroomCard : virtual public Card {
 public:
     static constexpr u8 NUM_MUSHROOMS = 10; ///< The number of mushroom cards in the game
     static constexpr u8 NUM_LEGENDARY_MUSHROOMS = 2; ///< The number of legendary mushroom cards in the game
@@ -108,7 +108,7 @@ public:
      * @enum Color
      * @brief Enumeration for mushroom colors.
      */
-    enum class Color: u8 {
+    enum class Color : u8 {
         BLUE,
         BROWN,
         GREEN,
@@ -161,7 +161,7 @@ protected:
                 return "CARD_SHROOM_YELLOW";
         }
 
-        Ops::unreachable();
+        System::unreachable();
     }
 
     /**
@@ -184,7 +184,7 @@ protected:
             case MushroomCard::Color::YELLOW:
                 return "CARD_ARTIST_COFFGIRL";
         }
-        Ops::unreachable();
+        System::unreachable();
     }
 };
 
@@ -195,7 +195,7 @@ protected:
  * 
  * The SeasonalCard abstract class extends the Card abstract class and represents a Seasonal card with specific attributes.
  */
-export class SeasonalCard: virtual public Card {
+export class SeasonalCard : virtual public Card {
 protected:
     virtual ~SeasonalCard() = default;
 };
@@ -207,7 +207,7 @@ protected:
  * 
  * The StandardCard abstract class extends the Card abstract class and represents a Standard card with specific attributes.
  */
-export class StandardCard: virtual public Card {
+export class StandardCard : virtual public Card {
 protected:
     virtual ~StandardCard() = default;
 };
@@ -219,11 +219,11 @@ using openjuice::engine::card::spawn::MushroomCard;
 namespace stdx::fmt {
     template <>
     struct Formatter<MushroomCard::Color> {
-        static constexpr const char* parse(FormatParseContext& ctx) noexcept {
+        constexpr FormatParseContext::iterator parse(FormatParseContext& ctx) noexcept {
             return ctx.begin();
         }
 
-        static FormatContext::iterator format(MushroomCard::Color type, FormatContext& ctx) {
+        FormatContext::iterator format(MushroomCard::Color type, FormatContext& ctx) const {
             StringView name;
             switch (type) {
                 case MushroomCard::Color::BLUE:

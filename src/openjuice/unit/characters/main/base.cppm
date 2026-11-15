@@ -27,7 +27,7 @@ BEGIN_MODULE_NAMESPACE(openjuice::unit::characters::main::base);
  *
  * The Kai class is a final class that inherits from MainCharacter and represents a specific character in the game.
  */
-export class Kai final: public MainCharacter {
+export class Kai final : public MainCharacter {
 private:
     static constexpr Metadata METADATA = {
         .unitKey = "CARD_UNIT_KAI",
@@ -57,7 +57,7 @@ public:
  *
  * The Marc class is a final class that inherits from MainCharacter and represents a specific character in the game.
  */
-export class Marc final: public MainCharacter {
+export class Marc final : public MainCharacter {
 private:
     static constexpr Metadata METADATA = {
         .unitKey = "CARD_UNIT_MARC",
@@ -87,7 +87,7 @@ public:
  *
  * The QP class is a final class that inherits from MainCharacter and represents a specific character in the game.
  */
-export class QP final: public MainCharacter {
+export class QP final : public MainCharacter {
 private:
     static constexpr Metadata METADATA = {
         .unitKey = "CARD_UNIT_QP",
@@ -117,7 +117,7 @@ public:
  *
  * The Suguri class is a final class that inherits from MainCharacter and represents a specific character in the game.
  */
-export class Suguri final: public MainCharacter {
+export class Suguri final : public MainCharacter {
 private:
     static constexpr Metadata METADATA = {
         .unitKey = "CARD_UNIT_SUGURI",
@@ -147,7 +147,7 @@ public:
  *
  * The Aru class is a final class that inherits from MainCharacter and represents a specific character in the game.
  */
-export class Aru final: public MainCharacter {
+export class Aru final : public MainCharacter {
 private:
     static constexpr Metadata METADATA = {
         .unitKey = "CARD_UNIT_ARU",
@@ -177,7 +177,7 @@ public:
  *
  * The Fernet class is a final class that inherits from MainCharacter and represents a specific character in the game.
  */
-export class Fernet final: public MainCharacter {
+export class Fernet final : public MainCharacter {
 private:
     static constexpr Metadata METADATA = {
         .unitKey = "CARD_UNIT_FERNET",
@@ -207,7 +207,7 @@ public:
  *
  * The Hime class is a final class that inherits from MainCharacter and represents a specific character in the game.
  */
-export class Hime final: public MainCharacter {
+export class Hime final : public MainCharacter {
 private:
     static constexpr Metadata METADATA = {
         .unitKey = "CARD_UNIT_HIME",
@@ -237,7 +237,7 @@ public:
  *
  * The MariePoppo class is a final class that inherits from MainCharacter and represents a specific character in the game.
  */
-export class MariePoppo final: public MainCharacter {
+export class MariePoppo final : public MainCharacter {
 private:
     static constexpr Metadata METADATA = {
         .unitKey = "CARD_UNIT_POPPO",
@@ -267,7 +267,7 @@ public:
  *
  * The Mio class is a final class that inherits from MainCharacter and represents a specific character in the game.
  */
-export class Mio final: public MainCharacter {
+export class Mio final : public MainCharacter {
 private:
     static constexpr Metadata METADATA = {
         .unitKey = "CARD_UNIT_MIO",
@@ -297,7 +297,7 @@ public:
  *
  * The MioFestive class is a final class that inherits from MainCharacter and represents a specific character in the game.
  */
-export class MioFestive final: public MainCharacter {
+export class MioFestive final : public MainCharacter {
 private:
     static constexpr Metadata METADATA = {
         .unitKey = "CARD_UNIT_MIOFESTIVE",
@@ -327,7 +327,7 @@ public:
  *
  * The Peat class is a final class that inherits from MainCharacter and represents a specific character in the game.
  */
-export class Peat final: public MainCharacter {
+export class Peat final : public MainCharacter {
 private:
     static constexpr Metadata METADATA = {
         .unitKey = "CARD_UNIT_PEAT",
@@ -357,7 +357,7 @@ public:
  *
  * The Sora class is a final class that inherits from MainCharacter and represents a specific character in the game.
  */
-export class Sora final: public MainCharacter {
+export class Sora final : public MainCharacter {
 private:
     static constexpr Metadata METADATA = {
         .unitKey = "CARD_UNIT_SORA",
@@ -387,7 +387,7 @@ public:
  *
  * The Tomomo class is a final class that inherits from MainCharacter and represents a specific character in the game.
  */
-export class Tomomo final: public MainCharacter {
+export class Tomomo final : public MainCharacter {
 private:
     static constexpr Metadata METADATA = {
         .unitKey = "CARD_UNIT_TOMOMO",
@@ -417,7 +417,7 @@ public:
  *
  * The Yuki class is a final class that inherits from MainCharacter and represents a specific character in the game.
  */
-export class Yuki final: public MainCharacter {
+export class Yuki final : public MainCharacter {
 private:
     static constexpr Metadata METADATA = {
         .unitKey = "CARD_UNIT_YUKI",

@@ -31,7 +31,7 @@ BEGIN_MODULE_NAMESPACE(openjuice::card::seasonal);
  *
  * The SweetBattle class extends both GiftCard and SeasonalCard to represent the card "Sweet Battle" in the game.
  */
-export class SweetBattle final: public GiftCard, public SeasonalCard {
+export class SweetBattle final : public GiftCard, public SeasonalCard {
 private:
     static constexpr Metadata METADATA = {
         .cardKey = "CARD_GIFT_VALENTINESDAY2018",
@@ -69,7 +69,7 @@ public:
  *
  * The SnowballReflector class extends both BattleCard and SeasonalCard to represent the card "Snowball Reflector" in the game.
  */
-export class SnowballReflector final: public BattleCard, public SeasonalCard {
+export class SnowballReflector final : public BattleCard, public SeasonalCard {
 private:
     static constexpr Metadata METADATA = {
         .cardKey = "CARD_XMAS2018_SNOWBALLREFLECTOR",
@@ -107,7 +107,7 @@ public:
  *
  * The GrownupSnowballFight class extends both BattleCard and SeasonalCard to represent the card "Grown-up Snowball Fight" in the game.
  */
-export class GrownupSnowballFight final: public BattleCard, public SeasonalCard {
+export class GrownupSnowballFight final : public BattleCard, public SeasonalCard {
 private:
     static constexpr Metadata METADATA = {
         .cardKey = "CARD_XMAS2018_GROWNUPSNOWBALLFIGHT",
@@ -145,7 +145,7 @@ public:
  *
  * The MiosFalseCake class extends both BoostCard and SeasonalCard to represent the card "Mio's False Cake" in the game.
  */
-export class MiosFalseCake final: public BoostCard, public SeasonalCard {
+export class MiosFalseCake final : public BoostCard, public SeasonalCard {
 private:
     static constexpr Metadata METADATA = {
         .cardKey = "CARD_WINTER2022_FALSECAKE",
@@ -183,7 +183,7 @@ public:
  *
  * The ChaoticLaunch class extends both EventCard and SeasonalCard to represent the card "Chaotic Launch" in the game.
  */
-export class ChaoticLaunch final: public EventCard, public SeasonalCard {
+export class ChaoticLaunch final : public EventCard, public SeasonalCard {
 private:
     static constexpr Metadata METADATA = {
         .cardKey = "CARD_CHAOS_LAUNCH",
@@ -221,7 +221,7 @@ public:
  *
  * The ChaosRoost class extends both EventCard and SeasonalCard to represent the card "Chaos Roost" in the game.
  */
-export class ChaosRoost final: public EventCard, public SeasonalCard {
+export class ChaosRoost final : public EventCard, public SeasonalCard {
 private:
     static constexpr Metadata METADATA = {
         .cardKey = "CARD_CHAOS_ROOST",
@@ -259,7 +259,7 @@ public:
  *
  * The ChaosProtect class extends both BoostCard and SeasonalCard to represent the card "Chaos Protect" in the game.
  */
-export class ChaosProtect final: public BoostCard, public SeasonalCard {
+export class ChaosProtect final : public BoostCard, public SeasonalCard {
 private:
     static constexpr Metadata METADATA = {
         .cardKey = "CARD_CHAOS_PROTECT",
@@ -297,7 +297,7 @@ public:
  *
  * The FromTheChaoticAbyss class extends both EventCard and SeasonalCard to represent the card "From the Chaotic Abyss" in the game.
  */
-export class FromTheChaoticAbyss final: public EventCard, public SeasonalCard {
+export class FromTheChaoticAbyss final : public EventCard, public SeasonalCard {
 private:
     static constexpr Metadata METADATA = {
         .cardKey = "CARD_CHAOS_ABYSS",
@@ -335,7 +335,7 @@ public:
  *
  * The ChaoticRampage class extends both EventCard and SeasonalCard to represent the card "Chaotic Rampage" in the game.
  */
-export class ChaoticRampage final: public EventCard, public SeasonalCard {
+export class ChaoticRampage final : public EventCard, public SeasonalCard {
 private:
     static constexpr Metadata METADATA = {
         .cardKey = "CARD_CHAOS_RAMPAGE",
@@ -373,7 +373,7 @@ public:
  *
  * The ChaosRoulette class extends both BoostCard and SeasonalCard to represent the card "Chaos Roulette" in the game.
  */
-export class ChaosRoulette final: public BoostCard, public SeasonalCard {
+export class ChaosRoulette final : public BoostCard, public SeasonalCard {
 private:
     static constexpr Metadata METADATA = {
         .cardKey = "CARD_CHAOS_ROULETTE",
@@ -411,7 +411,7 @@ public:
  *
  * The ChaoticPool class extends both EventCard and SeasonalCard to represent the card "Chaotic Pool" in the game.
  */
-export class ChaoticPool final: public EventCard, public SeasonalCard {
+export class ChaoticPool final : public EventCard, public SeasonalCard {
 private:
     static constexpr Metadata METADATA = {
         .cardKey = "CARD_CHAOS_POOL",
@@ -449,7 +449,7 @@ public:
  *
  * The HoldTheGremlin class extends both GiftCard and SeasonalCard to represent the card "Hold the Gremlin" in the game.
  */
-export class HoldTheGremlin final: public GiftCard, public SeasonalCard {
+export class HoldTheGremlin final : public GiftCard, public SeasonalCard {
 private:
     static constexpr Metadata METADATA = {
         .cardKey = "CARD_CHAOS_GIFT_HOTPOTATO",
@@ -488,7 +488,7 @@ public:
  *
  * The Terrorize class extends both GiftCard and SeasonalCard to represent the card "Terrorize" in the game.
  */
-export class Terrorize final: public BoostCard, public HyperCard, public SeasonalCard {
+export class Terrorize final : public BoostCard, public HyperCard, public SeasonalCard {
 private:
     static constexpr Metadata METADATA = {
         .cardKey = "CARD_CHAOS_GIFT_HOTPOTATO",

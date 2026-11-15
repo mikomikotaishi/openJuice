@@ -32,7 +32,7 @@ BEGIN_MODULE_NAMESPACE(openjuice::card::coop::role);
  *
  * The UltimateWeaponInTheSun class extends both BoostCard, HyperCard, and SeasonalCard to represent the card "Ultimate Weapon in the Sun" in the game.
  */
-export class UltimateWeaponInTheSun final: public BoostCard, public HyperCard, public CoopCard {
+export class UltimateWeaponInTheSun final : public BoostCard, public HyperCard, public CoopCard {
 private:
     static constexpr Metadata METADATA = {
         .cardKey = "CARD_HYPER_COOP_CLASS_ATTACKER",
@@ -71,7 +71,7 @@ public:
  *
  * The LifeguardOnTheWhiteBeach class extends both EventCard, HyperCard, and SeasonalCard to represent the card "Lifeguard on the White Beach" in the game.
  */
-export class LifeguardOnTheWhiteBeach final: public EventCard, public HyperCard, public CoopCard {
+export class LifeguardOnTheWhiteBeach final : public EventCard, public HyperCard, public CoopCard {
 private:
     static constexpr Metadata METADATA = {
         .cardKey = "CARD_HYPER_COOP_CLASS_GUARDIAN",
@@ -110,7 +110,7 @@ public:
  *
  * The GuardianOfBloomingFlowers class extends both BoostCard, HyperCard, and SeasonalCard to represent the card "Guardian of Blooming Flowers" in the game.
  */
-export class GuardianOfBloomingFlowers final: public BoostCard, public HyperCard, public CoopCard {
+export class GuardianOfBloomingFlowers final : public BoostCard, public HyperCard, public CoopCard {
 private:
     static constexpr Metadata METADATA = {
         .cardKey = "CARD_HYPER_COOP_CLASS_SUPPORT",
@@ -149,7 +149,7 @@ public:
  *
  * The UnforgivingAvenger class extends both BoostCard, HyperCard, and SeasonalCard to represent the card "Unforgiving Avenger" in the game.
  */
-export class UnforgivingAvenger final: public BoostCard, public HyperCard, public CoopCard {
+export class UnforgivingAvenger final : public BoostCard, public HyperCard, public CoopCard {
 private:
     static constexpr Metadata METADATA = {
         .cardKey = "CARD_HYPER_COOP_CLASS_AVENGER",
@@ -188,7 +188,7 @@ public:
  *
  * The SummerGames class extends both BoostCard, HyperCard, and SeasonalCard to represent the card "Summer Games" in the game.
  */
-export class SummerGames final: public BoostCard, public HyperCard, public CoopCard {
+export class SummerGames final : public BoostCard, public HyperCard, public CoopCard {
 private:
     static constexpr Metadata METADATA = {
         .cardKey = "CARD_HYPER_COOP_CLASS_DEALER",

@@ -3,7 +3,7 @@
  * @module openjuice.ui.screens:GuideScreen
  * @brief Definition of the GuideScreen class.
  *
- * This file contains the definition of the GuideScreen class.
+ * This is the guide screen, which is a slideshow of a tutorial.
  */
 
 module;
@@ -36,7 +36,7 @@ BEGIN_MODULE_NAMESPACE(openjuice::ui::screens);
  * @brief Guide/tutorial screen implementation
  * @extends Screen
  */
-export class GuideScreen final: public Screen {
+export class GuideScreen final : public Screen {
 private:
     [[maybe_unused]]
     bool initialized = false; ///< Whether the screen has been initialized

@@ -25,7 +25,7 @@ BEGIN_MODULE_NAMESPACE(openjuice::engine::unit);
  * 
  * The BossEnemy interface extends the Enemy interface and represents a boss enemy unit with specific attributes.
  */
-export class BossEnemy: public Enemy {
+export class BossEnemy : public Enemy {
 public:
     /**
      * @brief Constructor to initialize a BossEnemy object.

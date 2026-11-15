@@ -41,7 +41,7 @@ public:
      * @enum Of
      * @brief Enumeration for card types.
      */
-    enum class Of: u8 {
+    enum class Of : u8 {
         BATTLE, ///< Battle card type.
         BOOST, ///< Boost card type.
         TRAP, ///< Trap card type.
@@ -54,7 +54,7 @@ public:
      * @enum Spawn
      * @brief Enumeration for card spawn types.
      */
-    enum class Spawn: u8 {
+    enum class Spawn : u8 {
         STANDARD, ///< Standard spawn type.
         HYPER, ///< Hyper spawn type.
         CHARACTER_SPECIFIC, ///< Character-specific spawn type.
@@ -70,7 +70,7 @@ public:
      * @enum Rarity
      * @brief Enumeration for card rarities.
      */
-    enum class Rarity: u8 {
+    enum class Rarity : u8 {
         NONE, ///< No rarity (for hyper cards).
         COMMON, ///< Common rarity.
         UNCOMMON, ///< Uncommon rarity.
@@ -81,7 +81,7 @@ public:
      * @enum DeckPointError
      * @brief Enumeration for deck point errors.
      */
-    enum class DeckPointError: u8 {
+    enum class DeckPointError : u8 {
         NOT_PLAYABLE_IN_COOP, ///< Card cannot be played in Co-op mode
         NOT_STANDARD_CARD, ///< Card is not a Standard-type card
     };
@@ -197,13 +197,13 @@ public:
     }
 
     /**
-     * @brief Get the flavour text of the card.
-     * @return The flavour text of the card.
+     * @brief Get the flavor text of the card.
+     * @return The flavor text of the card.
      */
     [[nodiscard]]
-    String getFlavour(const LocalizationService& loc) const noexcept {
+    String getFlavor(const LocalizationService& loc) const noexcept {
         return loc
-            .getCardFlavour(metadata.cardKey)
+            .getCardFlavor(metadata.cardKey)
             .value_or("");
     }
 
@@ -226,11 +226,11 @@ using openjuice::engine::card::Card;
 namespace stdx::fmt {
     template <>
     struct Formatter<Card::Of> {
-        static constexpr const char* parse(FormatParseContext& ctx) noexcept {
+        constexpr FormatParseContext::iterator parse(FormatParseContext& ctx) noexcept {
             return ctx.begin();
         }
 
-        static FormatContext::iterator format(Card::Of type, FormatContext& ctx) {
+        FormatContext::iterator format(Card::Of type, FormatContext& ctx) const {
             StringView name;
             switch (type) {
                 case Card::Of::BATTLE:
@@ -258,11 +258,11 @@ namespace stdx::fmt {
 
     template <>
     struct Formatter<Card::Spawn> {
-        static constexpr const char* parse(FormatParseContext& ctx) noexcept {
+        constexpr FormatParseContext::iterator parse(FormatParseContext& ctx) noexcept {
             return ctx.begin();
         }
 
-        static FormatContext::iterator format(Card::Spawn type, FormatContext& ctx) {
+        FormatContext::iterator format(Card::Spawn type, FormatContext& ctx) const {
             StringView name;
             switch (type) {
                 case Card::Spawn::STANDARD:
@@ -299,11 +299,11 @@ namespace stdx::fmt {
 
     template <>
     struct Formatter<Card::Rarity> {
-        static constexpr const char* parse(FormatParseContext& ctx) noexcept {
+        constexpr FormatParseContext::iterator parse(FormatParseContext& ctx) noexcept {
             return ctx.begin();
         }
 
-        static FormatContext::iterator format(Card::Rarity type, FormatContext& ctx) {
+        FormatContext::iterator format(Card::Rarity type, FormatContext& ctx) const {
             StringView name;
             switch (type) {
                 case Card::Rarity::NONE:
@@ -325,11 +325,11 @@ namespace stdx::fmt {
 
     template <>
     struct Formatter<Card::DeckPointError> {
-        static constexpr const char* parse(FormatParseContext& ctx) noexcept {
+        constexpr FormatParseContext::iterator parse(FormatParseContext& ctx) noexcept {
             return ctx.begin();
         }
 
-        static FormatContext::iterator format(Card::DeckPointError err, FormatContext& ctx) {
+        FormatContext::iterator format(Card::DeckPointError err, FormatContext& ctx) const {
             StringView name;
             switch (err) {
                 case Card::DeckPointError::NOT_PLAYABLE_IN_COOP:

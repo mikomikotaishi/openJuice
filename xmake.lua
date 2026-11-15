@@ -20,7 +20,6 @@ else
 end
 
 add_requires("ftxui >= 6.1.9", { alias = "ftxui" })
-add_requires("tomlplusplus >= 3.4.0", { alias = "tomlpp" })
 
 set_policy("build.sanitizer.address", true)
 set_policy("build.c++.modules", true)
@@ -38,7 +37,5 @@ add_files(
 )
 add_packages(
     "ftxui", 
-    "nlohmann-json",
-    "tomlpp", 
     { public = true }
 )

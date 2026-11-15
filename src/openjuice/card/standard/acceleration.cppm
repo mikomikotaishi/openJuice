@@ -31,7 +31,7 @@ BEGIN_MODULE_NAMESPACE(openjuice::card::standard::acceleration);
  *
  * The CompletionReward class extends both BoostCard and StandardCard to represent the card "Completion Reward" in the game.
  */
-export class CompletionReward final: public BoostCard, public StandardCard {
+export class CompletionReward final : public BoostCard, public StandardCard {
 private:
     static constexpr Metadata METADATA = {
         .cardKey = "CARD_BOOST_COMPLETIONREWARD",
@@ -69,7 +69,7 @@ public:
  *
  * The GentlemansBattle class extends both BoostCard and StandardCard to represent the card "Gentleman's Battle" in the game.
  */
-export class GentlemansBattle final: public BoostCard, public StandardCard {
+export class GentlemansBattle final : public BoostCard, public StandardCard {
 private:
     static constexpr Metadata METADATA = {
         .cardKey = "CARD_BOOST_GENTLEMANSBATTLE",
@@ -107,7 +107,7 @@ public:
  *
  * The AccelHyper class extends both BattleCard and StandardCard to represent the card "Accel Hyper" in the game.
  */
-export class AccelHyper final: public BattleCard, public StandardCard {
+export class AccelHyper final : public BattleCard, public StandardCard {
 private:
     static constexpr Metadata METADATA = {
         .cardKey = "CARD_BATTLE_ACCELHYPER",
@@ -145,7 +145,7 @@ public:
  *
  * The Extension class extends both BattleCard and StandardCard to represent the card "Extension" in the game.
  */
-export class Extension final: public BattleCard, public StandardCard {
+export class Extension final : public BattleCard, public StandardCard {
 private:
     static constexpr Metadata METADATA = {
         .cardKey = "CARD_BATTLE_EXTENSION",
@@ -183,7 +183,7 @@ public:
  *
  * The QuickRestoration class extends both BattleCard and StandardCard to represent the card "Quick Restoration" in the game.
  */
-export class QuickRestoration final: public BattleCard, public StandardCard {
+export class QuickRestoration final : public BattleCard, public StandardCard {
 private:
     static constexpr Metadata METADATA = {
         .cardKey = "CARD_BATTLE_QUICKRESTORATION",
@@ -221,7 +221,7 @@ public:
  *
  * The BrutalPrank class extends both TrapCard and StandardCard to represent the card "Brutal Prank" in the game.
  */
-export class BrutalPrank final: public TrapCard, public StandardCard {
+export class BrutalPrank final : public TrapCard, public StandardCard {
 private:
     static constexpr Metadata METADATA = {
         .cardKey = "CARD_TRAP_BRUTALPRANK",
@@ -259,7 +259,7 @@ public:
  *
  * The PresentThief class extends both TrapCard and StandardCard to represent the card "Present Thief" in the game.
  */
-export class PresentThief final: public TrapCard, public StandardCard {
+export class PresentThief final : public TrapCard, public StandardCard {
 private:
     static constexpr Metadata METADATA = {
         .cardKey = "CARD_TRAP_PRESENTTHIEF",
@@ -297,7 +297,7 @@ public:
  *
  * The PlayOfTheGods class extends both EventCard and StandardCard to represent the card "Play of the Gods" in the game.
  */
-export class PlayOfTheGods final: public EventCard, public StandardCard {
+export class PlayOfTheGods final : public EventCard, public StandardCard {
 private:
     static constexpr Metadata METADATA = {
         .cardKey = "CARD_EVENT_PLAYOFTHEGODS",
@@ -335,7 +335,7 @@ public:
  *
  * The ScrambledEve class extends both EventCard and StandardCard to represent the card "Scrambled Eve" in the game.
  */
-export class ScrambledEve final: public EventCard, public StandardCard {
+export class ScrambledEve final : public EventCard, public StandardCard {
 private:
     static constexpr Metadata METADATA = {
         .cardKey = "CARD_EVENT_SCRAMBLEDEVE",
@@ -373,7 +373,7 @@ public:
  *
  * The StarBlastingLight class extends both EventCard and StandardCard to represent the card "Star-Blasting Light" in the game.
  */
-export class StarBlastingLight final: public EventCard, public StandardCard {
+export class StarBlastingLight final : public EventCard, public StandardCard {
 private:
     static constexpr Metadata METADATA = {
         .cardKey = "CARD_EVENT_STARBLAZINGLIGHT",
@@ -411,7 +411,7 @@ public:
  *
  * The UnluckyCharm class extends both GiftCard and StandardCard to represent the card "Unlucky Charm" in the game.
  */
-export class UnluckyCharm final: public GiftCard, public StandardCard {
+export class UnluckyCharm final : public GiftCard, public StandardCard {
 private:
     static constexpr Metadata METADATA = {
         .cardKey = "CARD_GIFT_UNLUCKYCHARM",
@@ -449,7 +449,7 @@ public:
  *
  * The WindyEnchantment class extends both GiftCard and StandardCard to represent the card "Windy Enchantment" in the game.
  */
-export class WindyEnchantment final: public GiftCard, public StandardCard {
+export class WindyEnchantment final : public GiftCard, public StandardCard {
 private:
     static constexpr Metadata METADATA = {
         .cardKey = "CARD_GIFT_WINDYENCHANTMENT",

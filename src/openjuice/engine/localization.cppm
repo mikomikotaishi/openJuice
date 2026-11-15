@@ -8,6 +8,10 @@
 
 export module openjuice.engine.localization;
 
+export import :LocFileReader;
+export import :LocFiles;
+export import :LocTable;
+export import :LocalizationError;
 export import :LocalizationService;
 
 export import openjuice.engine.localization.Language;

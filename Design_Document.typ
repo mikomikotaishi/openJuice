@@ -70,7 +70,7 @@ Both scripts will create the necessary directory structure automatically.
 When contributing, make sure that you have `git pull`ed the most recent revision.
 
 == Import statements and include directives
-Generally we will avoid writing ```cpp #include``` as much as possible, however it is certainly impossible to completely forgo the use of this directive. Use ```cpp #include``` sparingly, only when absolutely necessary. Some cases in which it is necessary include writing ```cpp #include <filesystem>``` to allow aliases from `std.fs` to work, or using ```cpp #include <toml++/toml.hpp>``` or ```cpp #include <SDL3/SDL.h>```  In all other cases, simply invoke ```cpp import``` instead.
+Generally we will avoid writing ```cpp #include``` as much as possible, however it is certainly impossible to completely forgo the use of this directive. Use ```cpp #include``` sparingly, only when absolutely necessary. Some cases in which it is necessary include writing ```cpp #include <filesystem>``` to allow aliases from `std.fs` to work, or using ```cpp #include <SDL3/SDL.h>```  In all other cases, simply invoke ```cpp import``` instead.
 
 With all import statements, we aim to match the Java style for organising the use of ```cpp import```. This means:
 - ```cpp import``` all (homemade) standard library modules (under `std` first), alphabetically.

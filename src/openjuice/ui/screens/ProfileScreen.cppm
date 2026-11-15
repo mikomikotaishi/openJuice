@@ -3,7 +3,7 @@
  * @module openjuice.ui.screens:ProfileScreen
  * @brief Definition of the ProfileScreen class.
  *
- * This file contains the definition of the ProfileScreen class.
+ * This is the profile screen, with profile customization and display.
  */
 
 module;
@@ -36,7 +36,7 @@ BEGIN_MODULE_NAMESPACE(openjuice::ui::screens);
  * @brief Profile screen implementation
  * @extends Screen
  */
-export class ProfileScreen final: public Screen {
+export class ProfileScreen final : public Screen {
 private:
     [[maybe_unused]]
     bool initialized = false; ///< Whether the screen has been initialized

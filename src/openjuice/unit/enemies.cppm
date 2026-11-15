@@ -27,7 +27,7 @@ BEGIN_MODULE_NAMESPACE(openjuice::unit::enemies);
  *
  * The Chicken class is a final class that inherits from BasicEnemy and represents a specific type of enemy in the game.
  */
-export class Chicken final: public BasicEnemy {
+export class Chicken final : public BasicEnemy {
 private:
     static constexpr Metadata METADATA = {
         .unitKey = "CARD_UNIT_CHICKEN",
@@ -55,7 +55,7 @@ public:
  *
  * The RoboBall class is a final class that inherits from BasicEnemy and represents a specific type of enemy in the game.
  */
-export class RoboBall final: public BasicEnemy {
+export class RoboBall final : public BasicEnemy {
 private:
     static constexpr Metadata METADATA = {
         .unitKey = "CARD_UNIT_ROBOBALL",
@@ -83,7 +83,7 @@ public:
  *
  * The Seagull class is a final class that inherits from BasicEnemy and represents a specific type of enemy in the game.
  */
-export class Seagull final: public BasicEnemy {
+export class Seagull final : public BasicEnemy {
 private:
     static constexpr Metadata METADATA = {
         .unitKey = "CARD_UNIT_SEAGULL",

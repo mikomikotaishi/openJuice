@@ -31,7 +31,7 @@ BEGIN_MODULE_NAMESPACE(openjuice::card::standard::base);
  *
  * The Dash class extends both BoostCard and StandardCard to represent the card "Dash" in the game.
  */
-export class Dash final: public BoostCard, public StandardCard {
+export class Dash final : public BoostCard, public StandardCard {
 private:
     static constexpr Metadata METADATA = {
         .cardKey = "CARD_BOOST_DASH",
@@ -69,7 +69,7 @@ public:
  *
  * The SakisCookie class extends both BoostCard and StandardCard to represent the card "Saki's Cookie" in the game.
  */
-export class SakisCookie final: public BoostCard, public StandardCard {
+export class SakisCookie final : public BoostCard, public StandardCard {
 private:
     static constexpr Metadata METADATA = {
         .cardKey = "CARD_BOOST_COOKIE",
@@ -107,7 +107,7 @@ public:
  *
  * The FlipOut class extends both BoostCard and StandardCard to represent the card "Flip Out" in the game.
  */
-export class FlipOut final: public BoostCard, public StandardCard {
+export class FlipOut final : public BoostCard, public StandardCard {
 private:
     static constexpr Metadata METADATA = {
         .cardKey = "CARD_BOOST_FLIPOUT",
@@ -145,7 +145,7 @@ public:
  *
  * The NiceJingle class extends both BoostCard and StandardCard to represent the card "Nice Jingle" in the game.
  */
-export class NiceJingle final: public BoostCard, public StandardCard {
+export class NiceJingle final : public BoostCard, public StandardCard {
 private:
     static constexpr Metadata METADATA = {
         .cardKey = "CARD_BOOST_NICEJINGLE",
@@ -183,7 +183,7 @@ public:
  *
  * The NicePresent class extends both BoostCard and StandardCard to represent the card "Nice Present" in the game.
  */
-export class NicePresent final: public BoostCard, public StandardCard {
+export class NicePresent final : public BoostCard, public StandardCard {
 private:
     static constexpr Metadata METADATA = {
         .cardKey = "CARD_BOOST_NICEPRESENT",
@@ -221,7 +221,7 @@ public:
  *
  * The Pudding class extends both BoostCard and StandardCard to represent the card "Pudding" in the game.
  */
-export class Pudding final: public BoostCard, public StandardCard {
+export class Pudding final : public BoostCard, public StandardCard {
 private:
     static constexpr Metadata METADATA = {
         .cardKey = "CARD_BOOST_PUDDING",
@@ -259,7 +259,7 @@ public:
  *
  * The ImOnFire class extends both BattleCard and StandardCard to represent the card "I'm on Fire!" in the game.
  */
-export class ImOnFire final: public BattleCard, public StandardCard {
+export class ImOnFire final : public BattleCard, public StandardCard {
 private:
     static constexpr Metadata METADATA = {
         .cardKey = "CARD_BATTLE_ONFIRE",
@@ -297,7 +297,7 @@ public:
  *
  * The Rbits class extends both BattleCard and StandardCard to represent the card "Rbits" in the game.
  */
-export class Rbits final: public BattleCard, public StandardCard {
+export class Rbits final : public BattleCard, public StandardCard {
 private:
     static constexpr Metadata METADATA = {
         .cardKey = "CARD_BATTLE_RBITS",
@@ -335,7 +335,7 @@ public:
  *
  * The RainbowColoredCircle class extends both BattleCard and StandardCard to represent the card "Rainbow-Colored Circle" in the game.
  */
-export class RainbowColoredCircle final: public BattleCard, public StandardCard {
+export class RainbowColoredCircle final : public BattleCard, public StandardCard {
 private:
     static constexpr Metadata METADATA = {
         .cardKey = "CARD_BATTLE_RAINBOW",
@@ -373,7 +373,7 @@ public:
  *
  * The FinalBattle class extends both BattleCard and StandardCard to represent the card "Final Battle" in the game.
  */
-export class FinalBattle final: public BattleCard, public StandardCard {
+export class FinalBattle final : public BattleCard, public StandardCard {
 private:
     static constexpr Metadata METADATA = {
         .cardKey = "CARD_BATTLE_FINALBATTLE",
@@ -411,7 +411,7 @@ public:
  *
  * The BadPudding class extends both TrapCard and StandardCard to represent the card "Bad Pudding" in the game.
  */
-export class BadPudding final: public TrapCard, public StandardCard {
+export class BadPudding final : public TrapCard, public StandardCard {
 private:
     static constexpr Metadata METADATA = {
         .cardKey = "CARD_TRAP_BADPUDDING",
@@ -449,7 +449,7 @@ public:
  *
  * The MimyuusHammer class extends both TrapCard and StandardCard to represent the card "Mimyuu's Hammer" in the game.
  */
-export class MimyuusHammer final: public TrapCard, public StandardCard {
+export class MimyuusHammer final : public TrapCard, public StandardCard {
 private:
     static constexpr Metadata METADATA = {
         .cardKey = "CARD_TRAP_MIMYUU",
@@ -487,7 +487,7 @@ public:
  *
  * The DangerousPudding class extends both TrapCard and StandardCard to represent the card "Dangerous Pudding" in the game.
  */
-export class DangerousPudding final: public TrapCard, public StandardCard {
+export class DangerousPudding final : public TrapCard, public StandardCard {
 private:
     static constexpr Metadata METADATA = {
         .cardKey = "CARD_TRAP_DANGEROUSPUDDING",
@@ -525,7 +525,7 @@ public:
  *
  * The Assault class extends both TrapCard and StandardCard to represent the "Assault" in the game.
  */
-export class Assault final: public TrapCard, public StandardCard {
+export class Assault final : public TrapCard, public StandardCard {
 private:
     static constexpr Metadata METADATA = {
         .cardKey = "CARD_TRAP_ASSAULT",
@@ -563,7 +563,7 @@ public:
  *
  * The SkyRestaurantPures class extends both TrapCard and StandardCard to represent the card "Sky Restaurant 'Pures'" in the game.
  */
-export class SkyRestaurantPures final: public TrapCard, public StandardCard {
+export class SkyRestaurantPures final : public TrapCard, public StandardCard {
 private:
     static constexpr Metadata METADATA = {
         .cardKey = "CARD_TRAP_PURES",
@@ -601,7 +601,7 @@ public:
  *
  * The HereAndThere class extends both EventCard and StandardCard to represent the card "Here and There" in the game.
  */
-export class HereAndThere final: public EventCard, public StandardCard {
+export class HereAndThere final : public EventCard, public StandardCard {
 private:
     static constexpr Metadata METADATA = {
         .cardKey = "CARD_EVENT_HEREANDTHERE",
@@ -639,7 +639,7 @@ public:
  *
  * The HolyNight class extends both EventCard and StandardCard to represent the card "Holy Night" in the game.
  */
-export class HolyNight final: public EventCard, public StandardCard {
+export class HolyNight final : public EventCard, public StandardCard {
 private:
     static constexpr Metadata METADATA = {
         .cardKey = "CARD_EVENT_HOLYNIGHT",
@@ -677,7 +677,7 @@ public:
  *
  * The OutOfAmmo class extends both EventCard and StandardCard to represent the card "Out of Ammo" in the game.
  */
-export class OutOfAmmo final: public EventCard, public StandardCard {
+export class OutOfAmmo final : public EventCard, public StandardCard {
 private:
     static constexpr Metadata METADATA = {
         .cardKey = "CARD_EVENT_OUTOFAMMO",
@@ -715,7 +715,7 @@ public:
  *
  * The GiftExchange class extends both EventCard and StandardCard to represent the card "Gift Exchange" in the game.
  */
-export class GiftExchange final: public EventCard, public StandardCard {
+export class GiftExchange final : public EventCard, public StandardCard {
 private:
     static constexpr Metadata METADATA = {
         .cardKey = "CARD_EVENT_GIFTEXCHANGE",
@@ -753,7 +753,7 @@ public:
  *
  * The LittleWar class extends both EventCard and StandardCard to represent the card "Little War" in the game.
  */
-export class LittleWar final: public EventCard, public StandardCard {
+export class LittleWar final : public EventCard, public StandardCard {
 private:
     static constexpr Metadata METADATA = {
         .cardKey = "CARD_EVENT_LITTLEWAR",

@@ -31,7 +31,7 @@ BEGIN_MODULE_NAMESPACE(openjuice::card::standard::mixedbooster);
  *
  * The LonelyChariot class extends both BoostCard and StandardCard to represent the card "Lonely Chariot" in the game.
  */
-export class LonelyChariot final: public BoostCard, public StandardCard {
+export class LonelyChariot final : public BoostCard, public StandardCard {
 private:
     static constexpr Metadata METADATA = {
         .cardKey = "CARD_BOOST_LONELYCHARIOT",
@@ -69,7 +69,7 @@ public:
  *
  * The Ambush class extends both BoostCard and StandardCard to represent the card "Ambush" in the game.
  */
-export class Ambush final: public BoostCard, public StandardCard {
+export class Ambush final : public BoostCard, public StandardCard {
 private:
     static constexpr Metadata METADATA = {
         .cardKey = "CARD_BOOST_AMBUSH",
@@ -107,7 +107,7 @@ public:
  *
  * The PassionateResearch class extends both BoostCard and StandardCard to represent the card "Passionate Research" in the game.
  */
-export class PassionateResearch final: public BoostCard, public StandardCard {
+export class PassionateResearch final : public BoostCard, public StandardCard {
 private:
     static constexpr Metadata METADATA = {
         .cardKey = "CARD_BOOST_PASSIONATE",
@@ -145,7 +145,7 @@ public:
  *
  * The PresidentsPrivilege class extends both BoostCard and StandardCard to represent the card "President's Privilege" in the game.
  */
-export class PresidentsPrivilege final: public BoostCard, public StandardCard {
+export class PresidentsPrivilege final : public BoostCard, public StandardCard {
 private:
     static constexpr Metadata METADATA = {
         .cardKey = "CARD_BOOST_PRESIDENT",
@@ -183,7 +183,7 @@ public:
  *
  * The Mimic class extends both BoostCard and StandardCard to represent the card "Mimic" in the game.
  */
-export class Mimic final: public BoostCard, public StandardCard {
+export class Mimic final : public BoostCard, public StandardCard {
 private:
     static constexpr Metadata METADATA = {
         .cardKey = "CARD_BOOST_MIMIC",
@@ -221,7 +221,7 @@ public:
  *
  * The TacticalRetreat class extends both BattleCard and StandardCard to represent the card "Tactical Retreat" in the game.
  */
-export class TacticalRetreat final: public BattleCard, public StandardCard {
+export class TacticalRetreat final : public BattleCard, public StandardCard {
 private:
     static constexpr Metadata METADATA = {
         .cardKey = "CARD_BATTLE_RETREAT",
@@ -259,7 +259,7 @@ public:
  *
  * The ShieldCounter class extends both BattleCard and StandardCard to represent the card "Shield Counter" in the game.
  */
-export class ShieldCounter final: public BattleCard, public StandardCard {
+export class ShieldCounter final : public BattleCard, public StandardCard {
 private:
     static constexpr Metadata METADATA = {
         .cardKey = "CARD_BATTLE_SHIELDCOUNTER",
@@ -297,7 +297,7 @@ public:
  *
  * The PiyopiyoProcession class extends both TrapCard and StandardCard to represent the card "Piyopiyo Procession" in the game.
  */
-export class PiyopiyoProcession final: public TrapCard, public StandardCard {
+export class PiyopiyoProcession final : public TrapCard, public StandardCard {
 private:
     static constexpr Metadata METADATA = {
         .cardKey = "CARD_TRAP_PIYOPIYO",
@@ -335,7 +335,7 @@ public:
  *
  * The SealedMemories class extends both TrapCard and StandardCard to represent the card "Sealed Memories" in the game.
  */
-export class SealedMemories final: public TrapCard, public StandardCard {
+export class SealedMemories final : public TrapCard, public StandardCard {
 private:
     static constexpr Metadata METADATA = {
         .cardKey = "CARD_TRAP_SEALEDMEMORIES",
@@ -373,7 +373,7 @@ public:
  *
  * The MixPhenomenon class extends both EventCard and StandardCard to represent the card "Mix Phenomenon" in the game.
  */
-export class MixPhenomenon final: public EventCard, public StandardCard {
+export class MixPhenomenon final : public EventCard, public StandardCard {
 private:
     static constexpr Metadata METADATA = {
         .cardKey = "CARD_EVENT_MIXPHENOMENON",
@@ -411,7 +411,7 @@ public:
  *
  * The ScarySolicitation class extends both EventCard and StandardCard to represent the card "Scary Solicitation" in the game.
  */
-export class ScarySolicitation final: public EventCard, public StandardCard {
+export class ScarySolicitation final : public EventCard, public StandardCard {
 private:
     static constexpr Metadata METADATA = {
         .cardKey = "CARD_EVENT_SOLICITATION",

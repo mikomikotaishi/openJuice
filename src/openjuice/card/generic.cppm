@@ -31,7 +31,7 @@ BEGIN_MODULE_NAMESPACE(openjuice::card::generic);
  *
  * The GenericBannerCard class extends BannerCard and GenericCard, and represents a generic Banner card.
  */
-export class GenericBannerCard final: public BannerCard, public GenericCard {
+export class GenericBannerCard final : public BannerCard, public GenericCard {
 private:
     static constexpr Metadata METADATA = {
         .cardKey = "",
@@ -69,7 +69,7 @@ public:
  *
  * The GenericBattleCard class extends BattleCard and GenericCard, and represents a generic Battle card.
  */
-export class GenericBattleCard final: public BattleCard, public GenericCard {
+export class GenericBattleCard final : public BattleCard, public GenericCard {
 private:
     static constexpr Metadata METADATA = {
         .cardKey = "",
@@ -107,7 +107,7 @@ public:
  *
  * The GenericBoostCard class extends BoostCard and GenericCard, and represents a generic Boost card.
  */
-export class GenericBoostCard final: public BoostCard, public GenericCard {
+export class GenericBoostCard final : public BoostCard, public GenericCard {
 private:
     static constexpr Metadata METADATA = {
         .cardKey = "",
@@ -145,7 +145,7 @@ public:
  *
  * The GenericEventCard class extends EventCard and GenericCard, and represents a generic Event card.
  */
-export class GenericEventCard final: public EventCard, public GenericCard {
+export class GenericEventCard final : public EventCard, public GenericCard {
 private:
     static constexpr Metadata METADATA = {
         .cardKey = "",
@@ -183,7 +183,7 @@ public:
  *
  * The GenericGiftCard class extends GiftCard and GenericCard, and represents a generic Gift card.
  */
-export class GenericGiftCard final: public GiftCard, public GenericCard {
+export class GenericGiftCard final : public GiftCard, public GenericCard {
 private:
     static constexpr Metadata METADATA = {
         .cardKey = "",
@@ -221,7 +221,7 @@ public:
  *
  * The GenericTrapCard class extends TrapCard and GenericCard, and represents a generic Trap card.
  */
-export class GenericTrapCard final: public TrapCard, public GenericCard {
+export class GenericTrapCard final : public TrapCard, public GenericCard {
 private:
     static constexpr Metadata METADATA = {
         .cardKey = "",

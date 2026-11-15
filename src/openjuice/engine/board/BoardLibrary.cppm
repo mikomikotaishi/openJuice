@@ -19,21 +19,17 @@ import stdx;
 
 import openjuice.unit;
 
-import marzer.toml;
-
 using stdx::collections::Vector;
+using stdx::data::toml::Toml;
 using stdx::fs::DirectoryEntry;
 using stdx::fs::DirectoryIterator;
+using stdx::fs::Path;
 using stdx::mem::Pointers;
 using stdx::mem::SharedPointer;
 using stdx::ranges::IotaView;
 using stdx::util::logging::Logger;
-using stdx::util::logging::LoggerFactory;
 
 using openjuice::unit::BossEnemyFactory;
-
-using marzer::toml::TomlArray;
-using marzer::toml::TomlTable;
 
 BEGIN_MODULE_NAMESPACE(openjuice::engine::board);
 
@@ -49,7 +45,7 @@ public:
      * @enum Error
      * @brief Enumeration of errors occurring in BoardLibrary operations
      */
-    enum class Error: u8 {
+    enum class Error : u8 {
         DIRECTORY_NOT_FOUND, ///< The directory containing boards was not found
         INVALID_TOML_ARRAY, ///< A TOML array was not valid or contained invalid data
         INVALID_TOML_ARRAY_SIZE, ///< A TOML array had an invalid size
@@ -79,15 +75,15 @@ private:
     }
 public:
     /**
-     * @brief Construct the board library with an injected logger factory.
-     * @param loggerFactory The shared logger factory used to create this library's logger.
+     * @brief Construct the board library with an injected logger.
+     * @param logger The injected logger.
      */
-    explicit BoardLibrary(SharedPointer<LoggerFactory> loggerFactory):
-        logger{loggerFactory->of("BoardLibrary")} {
+    explicit BoardLibrary(SharedPointer<Logger> logger):
+        logger{Ops::move(logger)} {
         if (Expected<void, ErrorDescription<Error>> r = loadBoards(); r.has_value()) {
-            logger->info("Successfully loaded {} boards!", boardList.size());
+            this->logger->info("Successfully loaded {} boards!", boardList.size());
         } else {
-            logger->warn(
+            this->logger->warn(
                 "Board libraries were not successfully initialized! Error description: {}, {} boards successfully loaded.",
                 r.error().message(),
                 boardList.size()
@@ -117,15 +113,16 @@ public:
                 Ops::fmt("The directory {} was not found!", directory)
             );
         }
-        for (const DirectoryEntry& entry: DirectoryIterator(directory)) {
+        for (const DirectoryEntry& entry : DirectoryIterator(directory)) {
             if (entry.is_regular_file() && entry.path().extension() == ".toml") {
-                String boardPath = entry.path().string();
-                TomlTable data = marzer::toml::parse_file(boardPath);
+                Toml data = Toml::parse_file(entry.path());
 
-                u32 boardId = data["id"].value_or<u32>(0);
-                String boardName = data["name"].value_or<String>("");
-                u8 boardWidth = data["width"].value_or<u8>(0);
-                u8 boardHeight = data["height"].value_or<u8>(0);
+                const Toml::Table& table = data.as_table();
+
+                u32 boardId = table["id"].value<u32>().value_or(0);
+                String boardName = table["name"].value<String>().value_or("");
+                u8 boardWidth = table["width"].value<u8>().value_or(0);
+                u8 boardHeight = table["height"].value<u8>().value_or(0);
 
                 if (boardId == 0 || boardName.empty() || boardWidth == 0 || boardHeight == 0) {
                     return Unexpected<ErrorDescription<Error>>(
@@ -136,21 +133,22 @@ public:
                 }
 
                 Array<Pair<u8, u8>, Board::Info::MAX_PLAYERS> homePanels;
-                const TomlArray* homePanelsData = data["homePanels"].as_array();
-                if (homePanelsData != nullptr) {
-                    for (usize i: IotaView(0uz, Math::min(Board::Info::MAX_PLAYERS, homePanelsData->size()))) {
-                        const TomlArray* panel = (*homePanelsData)[i].as_array();
-                        if (panel != nullptr) {
-                            if (panel->size() != 2) {
+                const Toml* homePanelsNode = table["homePanels"].node();
+                if (homePanelsNode != nullptr && homePanelsNode->is_array()) {
+                    const Toml::Array& homePanelsData = homePanelsNode->as_array();
+                    for (usize i : IotaView(0uz, Math::min(Board::Info::MAX_PLAYERS, homePanelsData.size()))) {
+                        if (homePanelsData[i].is_array()) {
+                            const Toml::Array& panel = homePanelsData[i].as_array();
+                            if (panel.size() != 2) {
                                 return Unexpected<ErrorDescription<Error>>(
                                     Tags::IN_PLACE,
                                     Error::INVALID_TOML_ARRAY_SIZE,
-                                    Ops::fmt("Invalid homePanels size: expected 2, got {}", panel->size())
+                                    Ops::fmt("Invalid homePanels size: expected 2, got {}", panel.size())
                                 );
                             }
                             homePanels[i] = {
-                                static_cast<u8>((*panel)[0].value_or(0)),
-                                static_cast<u8>((*panel)[1].value_or(0))
+                                panel[0].as_or<u8>(0),
+                                panel[1].as_or<u8>(0),
                             };
                         } else {
                             return Unexpected<ErrorDescription<Error>>(
@@ -168,13 +166,14 @@ public:
                     );
                 }
 
-                u8 bossId = BossEnemyFactory::idOf(data["boss"].value_or<String>("")).value_or(0);
+                u8 bossId = BossEnemyFactory::idOf(table["boss"].value<String>().value_or("")).value_or(0);
 
-                Board::Info::FieldEvents fieldEvents{};
-                const TomlArray* eventsData = data["events"].as_array();
-                if (eventsData != nullptr) {
-                    for (usize i: IotaView(0uz, Math::min(Board::Info::MAX_FIELD_EVENTS, eventsData->size()))) {
-                        fieldEvents[i] = FieldEvent::fromString((*eventsData)[i].value_or<String>(""));
+                Board::Info::FieldEvents fieldEvents = {};
+                const Toml* eventsNode = table["events"].node();
+                if (eventsNode != nullptr && eventsNode->is_array()) {
+                    const Toml::Array& eventsData = eventsNode->as_array();
+                    for (usize i : IotaView(0uz, Math::min(Board::Info::MAX_FIELD_EVENTS, eventsData.size()))) {
+                        fieldEvents[i] = FieldEvent::fromString(eventsData[i].as_or<String>(""));
                     }
                 }
 
@@ -207,11 +206,11 @@ using openjuice::engine::board::BoardLibrary;
 namespace stdx::fmt {
     template <>
     struct Formatter<BoardLibrary::Error> {
-        static constexpr const char* parse(FormatParseContext& ctx) noexcept {
+        constexpr FormatParseContext::iterator parse(FormatParseContext& ctx) noexcept {
             return ctx.begin();
         }
 
-        static FormatContext::iterator format(BoardLibrary::Error err, FormatContext& ctx) {
+        FormatContext::iterator format(BoardLibrary::Error err, FormatContext& ctx) const {
             StringView name;
             switch (err) {
                 case BoardLibrary::Error::DIRECTORY_NOT_FOUND:

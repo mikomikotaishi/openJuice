@@ -3,7 +3,8 @@
  * @module openjuice.ui.screens:GameResultsScreen
  * @brief Definition of the GameResultsScreen class.
  *
- * This file contains the definition of the GameResultsScreen class.
+ * This is the game results screen, in both singleplayer and multiplayer.
+ * Displayed after the conclusion of a game.
  */
 
 module;
@@ -36,7 +37,7 @@ BEGIN_MODULE_NAMESPACE(openjuice::ui::screens);
  * @brief Game results screen implementation
  * @extends Screen
  */
-export class GameResultsScreen final: public Screen {
+export class GameResultsScreen final : public Screen {
 private:
     [[maybe_unused]]
     bool initialized = false; ///< Whether the screen has been initialized

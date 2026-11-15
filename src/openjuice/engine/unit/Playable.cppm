@@ -25,7 +25,7 @@ BEGIN_MODULE_NAMESPACE(openjuice::engine::unit);
  *
  * The Playable abstract class extends the Unit abstract class and represents a playable unit with a specific recovery attribute.
  */
-export class Playable: public Unit {
+export class Playable : public Unit {
 private:
     const u8 recovery; ///< The recovery value of the playable.
 public:

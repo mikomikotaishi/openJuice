@@ -1,16 +1,18 @@
 /**
- * @file SingleplayerCampaignSelectScreen.cppm
- * @module openjuice.ui.screens:SingleplayerCampaignSelectScreen
- * @brief Definition of the SingleplayerCampaignSelectScreen class.
+ * @file GameStartingScreen.cppm
+ * @module openjuice.ui.screens:GameStartingScreen
+ * @brief Definition of the GameStartingScreen class.
  *
- * This file contains the definition of the SingleplayerCampaignSelectScreen class.
+ * This is the game starting screen, in singleplayer and multiplayer.
+ * The four players are displayed with their chosen characters, with the
+ * five-second countdown.
  */
 
 module;
 
 #include "Macros.hpp"
 
-export module openjuice.ui.screens:SingleplayerCampaignSelectScreen;
+export module openjuice.ui.screens:GameStartingScreen;
 
 import stdx;
 
@@ -32,11 +34,11 @@ using namespace ftxui;
 BEGIN_MODULE_NAMESPACE(openjuice::ui::screens);
 
 /**
- * @class SingleplayerCampaignSelectScreen
- * @brief Singleplayer campaign select screen implementation
+ * @class GameStartingScreen
+ * @brief Multiplayer game lobby screen implementation
  * @extends Screen
  */
-export class SingleplayerCampaignSelectScreen final: public Screen {
+export class GameStartingScreen final : public Screen {
 private:
     [[maybe_unused]]
     bool initialized = false; ///< Whether the screen has been initialized
@@ -49,12 +51,12 @@ private:
     }
 public:
     /**
-     * @brief Constructor for the SingleplayerCampaignSelectScreen class
+     * @brief Constructor for the GameStartingScreen class
      * @param game Shared pointer to the game
      * @param host The interface running this screen
      * @param localization Shared pointer to the localization service
      */
-    SingleplayerCampaignSelectScreen(SharedPointer<Game> game, Host& host, SharedPointer<LocalizationService> localization):
+    GameStartingScreen(SharedPointer<Game> game, Host& host, SharedPointer<LocalizationService> localization):
         Screen(game, host, localization) {
         createComponent();
     }

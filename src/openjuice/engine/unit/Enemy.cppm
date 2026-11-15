@@ -25,7 +25,7 @@ BEGIN_MODULE_NAMESPACE(openjuice::engine::unit);
  *
  * The Enemy abstract class extends the Unit abstract class and represents an enemy unit with a specific type.
  */
-export class Enemy: public Unit {
+export class Enemy : public Unit {
 public:
     /**
      * @enum Encounter
@@ -33,7 +33,7 @@ public:
      *
      * The Emcpimter enumeration defines the types of enemies in the game.
      */
-    enum class Encounter: u8 {
+    enum class Encounter : u8 {
         BASIC, ///< Basic encounter enemy.
         BOSS, ///< Boss encounter enemy.
     };

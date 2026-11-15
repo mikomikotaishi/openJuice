@@ -31,7 +31,7 @@ BEGIN_MODULE_NAMESPACE(openjuice::card::character);
  *
  * The MiosChristmasCake class extends both BoostCard and CharacterSpecificCard to represent the card "Mio's Christmas Cake" in the game.
  */
-export class MiosChristmasCake final: public BoostCard, public CharacterSpecificCard {
+export class MiosChristmasCake final : public BoostCard, public CharacterSpecificCard {
 public:
     static constexpr u8 ID = 1; ///< The ID of this specific card
     static constexpr Card::Of CARD_TYPE = Card::Of::BOOST; ///< The card type of this specific card
@@ -69,7 +69,7 @@ public:
  *
  * The Freight class extends both BattleCard and CharacterSpecificCard to represent the card "Freight" in the game.
  */
-export class Freight final: public BattleCard, public CharacterSpecificCard {
+export class Freight final : public BattleCard, public CharacterSpecificCard {
 public:
     static constexpr u8 ID = 2; ///< The ID of this specific card
     static constexpr Card::Of CARD_TYPE = Card::Of::BATTLE; ///< The card type of this specific card
@@ -107,7 +107,7 @@ public:
  *
  * The ChristmasInferno class extends both GiftCard and CharacterSpecificCard to represent the card "Red & Blue" in the game.
  */
-export class RedAndBlue final: public GiftCard, public CharacterSpecificCard {
+export class RedAndBlue final : public GiftCard, public CharacterSpecificCard {
 public:
     static constexpr u8 ID = 3; ///< The ID of this specific card
     static constexpr Card::Of CARD_TYPE = Card::Of::GIFT; ///< The card type of this specific card

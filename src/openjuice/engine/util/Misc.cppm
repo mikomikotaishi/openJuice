@@ -15,8 +15,8 @@ export module openjuice.engine.util:Misc;
 import stdx;
 
 using stdx::net::Uri;
-using stdx::sys::ExitStatus;
-using stdx::sys::Process;
+using stdx::process::ExitStatus;
+using stdx::process::Process;
 
 using namespace stdx::os;
 
@@ -25,7 +25,7 @@ BEGIN_MODULE_NAMESPACE(openjuice::engine::util);
 /** 
  * @brief Lambda to check if character is a format specifier
  */
-constexpr auto isFormatSpecifier = [] [[nodiscard]] (char c) constexpr noexcept -> bool {
+constexpr auto isFormatSpecifier = [](char c) constexpr noexcept -> bool {
     return c == 'd' || c == 'i' || c == 'o' || c == 'x' || c == 'X' || c == 'u'
         || c == 'f' || c == 'F' || c == 'e' || c == 'E' || c == 'g' || c == 'G'
         || c == 'a' || c == 'A' || c == 'c' || c == 's' || c == 'p' || c == 'n';
@@ -34,49 +34,49 @@ constexpr auto isFormatSpecifier = [] [[nodiscard]] (char c) constexpr noexcept 
 /**
  * @brief Lambda to check if character is a format flag
  */
-constexpr auto isFlag = [] [[nodiscard]] (char c) constexpr noexcept -> bool {
+constexpr auto isFlag = [](char c) constexpr noexcept -> bool {
     return c == '-' || c == '+' || c == '#' || c == '0' || c == ' ';
 };
 
 /**
  * @brief Lambda to check if character is width/precision related
  */
-constexpr auto isWidthOrPrecision = [] [[nodiscard]] (char c) constexpr noexcept -> bool {
+constexpr auto isWidthOrPrecision = [](char c) constexpr noexcept -> bool {
     return (c >= '0' && c <= '9') || c == '*' || c == '.';
 };
 
 /**
  * @brief Lambda to check if character is a length modifier
  */
-constexpr auto isLengthModifier = [] [[nodiscard]] (char c) constexpr noexcept -> bool {
+constexpr auto isLengthModifier = [](char c) constexpr noexcept -> bool {
     return c == 'h' || c == 'l' || c == 'L' || c == 'z' || c == 'j' || c == 't';
 };
 
 /**
  * @brief Lambda to check if character is an integer specifier
  */
-constexpr auto isIntegerSpecifier = [] [[nodiscard]] (char c) constexpr noexcept -> bool {
+constexpr auto isIntegerSpecifier = [](char c) constexpr noexcept -> bool {
     return c == 'd' || c == 'i' || c == 'o' || c == 'x' || c == 'X' || c == 'u';
 };
 
 /**
  * @brief Lambda to check if character is a float specifier
  */
-constexpr auto isFloatSpecifier = [] [[nodiscard]] (char c) constexpr noexcept -> bool {
+constexpr auto isFloatSpecifier = [](char c) constexpr noexcept -> bool {
     return c == 'f' || c == 'F' || c == 'e' || c == 'E' || c == 'g' || c == 'G' || c == 'a' || c == 'A';
 };
 
 /**
  * @brief Lambda to check if character is an 'other' specifier
  */
-constexpr auto isOtherSpecifier = [] [[nodiscard]] (char c) constexpr noexcept -> bool {
+constexpr auto isOtherSpecifier = [](char c) constexpr noexcept -> bool {
     return c == 'c' || c == 's' || c == 'p' || c == 'n';
 };
 
 /**
  * @brief Lambda to check if character is a format modifier
  */
-constexpr auto isFormatModifier = [] [[nodiscard]] (char c) constexpr noexcept -> bool {
+constexpr auto isFormatModifier = [](char c) constexpr noexcept -> bool {
     return isFlag(c) || isWidthOrPrecision(c) || isLengthModifier(c);
 };
 
@@ -92,26 +92,11 @@ export {
         static constexpr i64 M = 4294967291;
         i64 total = 0;
         i64 currentMultiplier = 1;
-        for (char ch: s) {
+        for (char ch : s) {
             total = (total + currentMultiplier * static_cast<i64>(ch)) % M;
             currentMultiplier = (currentMultiplier * P) % M;
         }
         return static_cast<usize>(total);
-    }
-
-    /**
-     * @brief Trims leading and trailing whitespace from a string.
-     * @param str The string to trim.
-     * @return The trimmed string.
-     */
-    [[nodiscard]]
-    String trimString(StringView s) {
-        const usize start = s.find_first_not_of(" \t\r\n");
-        if (start == String::npos) {
-            return "";
-        }
-        const usize end = s.find_last_not_of(" \t\r\n");
-        return String(s.substr(start, end - start + 1));
     }
 
     /**
@@ -244,7 +229,7 @@ export {
      * @enum UrlError
      * @brief Errors representing possible errors in opening a URL.
      */
-    enum class UrlOpenError: u8 {
+    enum class UrlOpenError : u8 {
         UNSUPPORTED_PLATFORM,
         SYSTEM_CALL_FAILED,
         INVALID_URL,
@@ -297,26 +282,24 @@ export {
      */
     [[nodiscard]]
     Optional<Pair<i32, i32>> getTerminalSize() noexcept {
-        i32 rows = 0;
-        i32 cols = 0;
         #ifdef _WIN32
-        ConsoleScreenBufferInfo cbsi;
+        ConsoleScreenBufferInfo csbi;
         if (win32::GetConsoleScreenBufferInfo(win32::GetStdHandle(win32::STD_OUTPUT_HANDLE), &csbi)) {
-            rows = csbi.srWindow.Bottom - csbi.srWindow.Top + 1;
-            cols = csbi.srWindow.Right - csbi.srWindow.Left + 1;
-        } else {
-            return nullopt;
+            return Pair<i32, i32>(
+                csbi.srWindow.Bottom - csbi.srWindow.Top + 1,
+                csbi.srWindow.Right - csbi.srWindow.Left + 1
+            );
         }
         #else
         unix::sys::WindowSize w;
         if (unix::sys::ioctl(unix::STDOUT_FILENO, unix::sys::TIOCGWINSZ, &w) == 0) {
-            rows = w.ws_row;
-            cols = w.ws_col;
-        } else {
-            return nullopt;
+            return Pair<i32, i32>(
+                w.ws_row,
+                w.ws_col
+            );
         }
         #endif
-        return Pair<i32, i32>(rows, cols);
+        return nullopt;
     }
 
 }

@@ -11,11 +11,11 @@ elseif(CMAKE_VERSION VERSION_LESS_EQUAL "4.2.3")
     set(CMAKE_EXPERIMENTAL_CXX_IMPORT_STD "d0edc3af-4c50-42ea-a356-e2862fe7a444")
 elseif(CMAKE_VERSION VERSION_LESS_EQUAL "4.3.4")
     set(CMAKE_EXPERIMENTAL_CXX_IMPORT_STD "451f2fe2-a8a2-47c3-bc32-94786d8fc91b")
-else()
+elseif(CMAKE_VERSION VERSION_LESS_EQUAL "4.4.5")
     set(CMAKE_EXPERIMENTAL_CXX_IMPORT_STD "f35a9ac6-8463-4d38-8eec-5d6008153e7d")
 endif()
 
-option(BUILD_STATIC_LIBS "Build static libraries instead of shared" OFF)
+option(OPENJUICE_BUILD_STATIC_LIBS "Build static libraries instead of shared" OFF)
 
 set(STDLIB "default" CACHE STRING "C++ standard library to use (default, libstdc++, libc++)")
 set_property(CACHE STDLIB PROPERTY STRINGS "default" "libstdc++" "libc++")
@@ -31,7 +31,7 @@ if(NOT CMAKE_BINARY_DIR)
     set(CMAKE_BINARY_DIR "${CMAKE_SOURCE_DIR}/build")
 endif()
 
-if(BUILD_STATIC_LIBS)
+if(OPENJUICE_BUILD_STATIC_LIBS)
     set(BUILD_SHARED_LIBS OFF CACHE BOOL "Build shared libraries" FORCE)
 
     if(WIN32)
@@ -78,14 +78,14 @@ function(configure_cpp_module_target target)
     )
 endfunction()
 
-option(ENABLE_SANITIZERS "Enable sanitizers in debug builds" OFF)
-option(USE_SANITIZER_ADDRESS "Enable address sanitizer" OFF)
-option(USE_SANITIZER_KERNEL "Enable kernel address sanitizer" OFF)
-option(USE_SANITIZER_HW "Enable hardware address sanitizer" OFF)
-option(USE_SANITIZER_UNDEFINED "Enable undefined behavior sanitizer" OFF)
-option(USE_SANITIZER_THREAD "Enable thread sanitizer" OFF)
-option(USE_SANITIZER_MEMORY "Enable memory sanitizer" OFF)
-option(USE_SANITIZER_LEAK "Enable leak sanitizer" OFF)
+option(OPENJUICE_ENABLE_SANITIZERS "Enable sanitizers in debug builds" OFF)
+option(OPENJUICE_USE_SANITIZER_ADDRESS "Enable address sanitizer" OFF)
+option(OPENJUICE_USE_SANITIZER_KERNEL "Enable kernel address sanitizer" OFF)
+option(OPENJUICE_USE_SANITIZER_HW "Enable hardware address sanitizer" OFF)
+option(OPENJUICE_USE_SANITIZER_UNDEFINED "Enable undefined behavior sanitizer" OFF)
+option(OPENJUICE_USE_SANITIZER_THREAD "Enable thread sanitizer" OFF)
+option(OPENJUICE_USE_SANITIZER_MEMORY "Enable memory sanitizer" OFF)
+option(OPENJUICE_USE_SANITIZER_LEAK "Enable leak sanitizer" OFF)
 
 set(COMPILER_APPLE_CLANG OFF)
 set(COMPILER_CLANG OFF)
@@ -118,38 +118,38 @@ elseif(CMAKE_SYSTEM_PROCESSOR MATCHES "arm|armv7l")
 endif()
 
 function(add_sanitizers target)
-    if(NOT ENABLE_SANITIZERS)
+    if(NOT OPENJUICE_ENABLE_SANITIZERS)
         return()
     endif()
 
     if(CMAKE_CXX_COMPILER_ID MATCHES "Clang|GNU")
         set(SANITIZER_FLAGS "")
         
-        if(USE_SANITIZER_ADDRESS)
+        if(OPENJUICE_USE_SANITIZER_ADDRESS)
             list(APPEND SANITIZER_FLAGS "-fsanitize=address")
         endif()
 
-        if(USE_SANITIZER_KERNEL)
+        if(OPENJUICE_USE_SANITIZER_KERNEL)
             list(APPEND SANITIZER_FLAGS "-fsanitize=kernel-address")
         endif()
 
-        if(USE_SANITIZER_HW)
+        if(OPENJUICE_USE_SANITIZER_HW)
             list(APPEND SANITIZER_FLAGS "-fsanitize=hwaddress")
         endif()
 
-        if(USE_SANITIZER_UNDEFINED)
+        if(OPENJUICE_USE_SANITIZER_UNDEFINED)
             list(APPEND SANITIZER_FLAGS "-fsanitize=undefined")
         endif()
 
-        if(USE_SANITIZER_THREAD)
+        if(OPENJUICE_USE_SANITIZER_THREAD)
             list(APPEND SANITIZER_FLAGS "-fsanitize=thread")
         endif()
 
-        if(USE_SANITIZER_MEMORY)
+        if(OPENJUICE_USE_SANITIZER_MEMORY)
             list(APPEND SANITIZER_FLAGS "-fsanitize=memory")
         endif()
         
-        if(USE_SANITIZER_LEAK)
+        if(OPENJUICE_USE_SANITIZER_LEAK)
             list(APPEND SANITIZER_FLAGS "-fsanitize=leak")
         endif()
         
@@ -208,7 +208,7 @@ else()
     endif()
 endif()
 
-option(STDLIBX_USE_HARDENED_LIBRARY "Enable C++ standard library hardening (bounds/precondition checks, active even in release builds)" ON)
+set(STDLIBX_USE_HARDENED_LIBRARY ON CACHE BOOL "Enable C++ standard library hardening (bounds/precondition checks, active even in release builds" FORCE)
 
 # libc++ offers graduated levels; libstdc++ and MSVC STL are on/off (the mode
 # only selects the extra debug tier there). Default matches stdlibx's own.
@@ -225,9 +225,7 @@ set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_CXX_EXTENSIONS OFF)
 
-include(FetchContent)
-
-set(FETCHCONTENT_UPDATES_DISCONNECTED ON)
+include(cmake/CPM.cmake)
 
 set(CMAKE_RUNTIME_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/bin")
 set(CMAKE_LIBRARY_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/lib")
@@ -238,81 +236,48 @@ set(CMAKE_RUNTIME_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/bin")
 set(CMAKE_LIBRARY_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/lib")
 
 set(FTXUI_BUILD_MODULES ON CACHE BOOL "Enable FTXUI module support")
-set(TOMLPLUSPLUS_BUILD_MODULES ON CACHE BOOL "Enable tomlplusplus module support")
 set(STDLIBX_BUILD_EXAMPLES OFF CACHE BOOL "Build the examples for stdlibx" FORCE) # Disable examples
 set(STDLIBX_BUILD_TESTS OFF CACHE BOOL "Build the tests for stdlibx" FORCE) # Disable tests
-
-FetchContent_Declare(
-    stdlibx
-    GIT_REPOSITORY https://github.com/mikomikotaishi/stdlibx.git
-    GIT_TAG main
-)
-
-FetchContent_Declare(
-    ftxui
-    GIT_REPOSITORY https://github.com/ArthurSonzogni/FTXUI.git
-    GIT_TAG v7.0.3
-)
-if(CMAKE_CXX_COMPILER_ID MATCHES "Clang")
-    FetchContent_Declare(
-        nlohmann-json 
-        URL https://github.com/nlohmann/json/releases/download/v3.12.0/json.tar.xz
-    )
-else()
-    FetchContent_Declare(
-        nlohmann-json
-        GIT_REPOSITORY https://github.com/nlohmann/json.git
-        GIT_TAG develop
-    )
-endif()
-
-# Check if Abseil is available, fetch if not (required by RE2)
-find_package(absl QUIET)
-if(NOT absl_FOUND)
-    message(STATUS "Abseil not found, fetching via FetchContent")
-    FetchContent_Declare(
-        abseil-cpp
-        GIT_REPOSITORY https://github.com/abseil/abseil-cpp.git
-        GIT_TAG 20260526.0
-        GIT_SHALLOW TRUE
-    )
-    set(ABSL_PROPAGATE_CXX_STD ON CACHE BOOL "Propagate project C++ standard to Abseil")
-endif()
-
-FetchContent_Declare(
-    re2
-    GIT_REPOSITORY https://github.com/google/re2.git
-    GIT_TAG 2025-11-05
-)
-FetchContent_Declare(
-    tomlplusplus
-    GIT_REPOSITORY https://github.com/marzer/tomlplusplus.git
-    GIT_TAG master
-)
+# Reflection is GCC-only and lives on the experimental/reflection branch.
+# main must build with GCC and Clang, so keep it off here.
+set(STDLIBX_ENABLE_REFLECTION OFF CACHE BOOL "Enable C++26 reflection" FORCE)
 
 # Keep `import std` (CMAKE_CXX_MODULE_STD) from leaking into third-party
 # dependencies that build as C++14/17
 set(CMAKE_CXX_MODULE_STD OFF)
 
-# Make dependencies available, including Abseil if it was fetched
+# Dependencies, fetched and added to the build with CPM.
+# CPMAddPackage declares and makes the package available in one call.
+CPMAddPackage(
+    NAME stdlibx
+    GIT_REPOSITORY https://github.com/mikomikotaishi/stdlibx.git
+    GIT_TAG main
+)
+
+# Check if Abseil is available, fetch if not (required by RE2)
+find_package(absl QUIET)
 if(NOT absl_FOUND)
-    FetchContent_MakeAvailable(
-        stdlibx
-        abseil-cpp
-        ftxui
-        nlohmann-json
-        re2
-        tomlplusplus
-    )
-else()
-    FetchContent_MakeAvailable(
-        stdlibx
-        ftxui
-        nlohmann-json
-        re2
-        tomlplusplus
+    message(STATUS "Abseil not found, fetching via CPM")
+    set(ABSL_PROPAGATE_CXX_STD ON CACHE BOOL "Propagate project C++ standard to Abseil")
+    CPMAddPackage(
+        NAME abseil-cpp
+        GIT_REPOSITORY https://github.com/abseil/abseil-cpp.git
+        GIT_TAG 20260526.0
+        GIT_SHALLOW TRUE
     )
 endif()
+
+CPMAddPackage(
+    NAME ftxui
+    GIT_REPOSITORY https://github.com/ArthurSonzogni/FTXUI.git
+    GIT_TAG v7.0.3
+)
+
+CPMAddPackage(
+    NAME re2
+    GIT_REPOSITORY https://github.com/google/re2.git
+    GIT_TAG 2025-11-05
+)
 
 # Re-enable import std for openJuice's own module targets.
 set(CMAKE_CXX_MODULE_STD ON)
@@ -324,25 +289,19 @@ add_subdirectory(src)
 if(CMAKE_BUILD_TYPE STREQUAL "Release" OR BUILD_SHARED_LIBS STREQUAL "OFF")
     target_link_libraries(openJuice PRIVATE 
         stdlibx
-        modules
+        ojmodules
         ftxui-modules
-        nlohmann_json
         re2_module
         ${DISCORD_LIBRARY}
     )
 else()
     target_link_libraries(openJuice PRIVATE 
         stdlibx
-        modules
+        ojmodules
         ftxui-modules
         re2_module
     )
 endif()
-
-target_include_directories(openJuice 
-    PRIVATE
-    ${tomlplusplus_INCLUDE_DIRS} 
-)
 
 if(WIN32 AND NOT (CMAKE_BUILD_TYPE STREQUAL "Release" OR BUILD_SHARED_LIBS STREQUAL "OFF"))
     add_custom_command(TARGET openJuice POST_BUILD

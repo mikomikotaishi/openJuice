@@ -3,7 +3,7 @@
  * @module openjuice.ui.screens:ConfigScreen
  * @brief Definition of the ConfigScreen class.
  *
- * This file contains the definition of the ConfigScreen class.
+ * This is the settings screen.
  */
 
 module;
@@ -36,7 +36,7 @@ BEGIN_MODULE_NAMESPACE(openjuice::ui::screens);
  * @brief Config/settings screen implementation
  * @extends Screen
  */
-export class ConfigScreen final: public Screen {
+export class ConfigScreen final : public Screen {
 private:
     Component tabContainer; ///< Container for tab content
     Component tabToggle; ///< Tab toggle component

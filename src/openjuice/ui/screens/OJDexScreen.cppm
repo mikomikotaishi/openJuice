@@ -3,7 +3,7 @@
  * @module openjuice.ui.screens:OJDexScreen
  * @brief Definition of the OJDexScreen class.
  *
- * This file contains the definition of the OJDexScreen class.
+ * This is the OJDex screen, containing character information.
  */
 
 module;
@@ -36,7 +36,7 @@ BEGIN_MODULE_NAMESPACE(openjuice::ui::screens);
  * @brief OJDex screen implementation
  * @extends Screen
  */
-export class OJDexScreen final: public Screen {
+export class OJDexScreen final : public Screen {
 private:
     [[maybe_unused]]
     bool initialized = false; ///< Whether the screen has been initialized

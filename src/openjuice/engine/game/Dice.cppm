@@ -32,7 +32,7 @@ public:
      * @enum Sides
      * @brief Represents the number of sides on a die.
      */
-    enum class Sides: u8 {
+    enum class Sides : u8 {
         SIX = 6, ///< Six-sided die
         EIGHT = 8, ///< Eight-sided die
     };
@@ -77,7 +77,7 @@ public:
                 case Sides::EIGHT:
                     return static_cast<u8>(rng.next(1, 8));
             }
-            Ops::unreachable();
+            System::unreachable();
         }();
         recordRoll(sides, result);
         return result;
@@ -104,7 +104,7 @@ public:
         usize count = 0;
         f32 sum = 0.0f;
 
-        for (const Roll& record: history) {
+        for (const Roll& record : history) {
             if (record.sides == sides) {
                 ++count;
                 sum += static_cast<f32>(record.result);

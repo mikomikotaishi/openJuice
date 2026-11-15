@@ -31,7 +31,7 @@ BEGIN_MODULE_NAMESPACE(openjuice::card::hyper);
  *
  * The ProtagonistsPrivilege class extends both BoostCard and HyperCard to represent the card "Protagonist's Privilege" in the game.
  */
-export class ProtagonistsPrivilege final: public BoostCard, public HyperCard {
+export class ProtagonistsPrivilege final : public BoostCard, public HyperCard {
 private:
     static constexpr Metadata METADATA = {
         .cardKey = "CARD_HYPER_KAI",
@@ -69,7 +69,7 @@ public:
  *
  * The X16BigRocket class extends both BoostCard and HyperCard to represent the card "x16 Big Rocket" in the game.
  */
-export class X16BigRocket final: public BoostCard, public HyperCard {
+export class X16BigRocket final : public BoostCard, public HyperCard {
 private:
     static constexpr Metadata METADATA = {
         .cardKey = "CARD_HYPER_MARC",
@@ -107,7 +107,7 @@ public:
  *
  * The HyperMode class extends both BattleCard and HyperCard to represent the card "Hyper Mode" in the game.
  */
-export class HyperMode final: public BattleCard, public HyperCard {
+export class HyperMode final : public BattleCard, public HyperCard {
 private:
     static constexpr Metadata METADATA = {
         .cardKey = "CARD_HYPER_QP",
@@ -145,7 +145,7 @@ public:
  *
  * The Accelerator class extends both BoostCard and HyperCard to represent the card "Accelerator" in the game.
  */
-export class Accelerator final: public BoostCard, public HyperCard {
+export class Accelerator final : public BoostCard, public HyperCard {
 private:
     static constexpr Metadata METADATA = {
         .cardKey = "CARD_HYPER_SUGURI",
@@ -183,7 +183,7 @@ public:
  *
  * The PresentForYou class extends both EventCard and HyperCard to represent the card "Present for You" in the game.
  */
-export class PresentForYou final: public EventCard, public HyperCard {
+export class PresentForYou final : public EventCard, public HyperCard {
 private:
     static constexpr Metadata METADATA = {
         .cardKey = "CARD_HYPER_ARU",
@@ -221,7 +221,7 @@ public:
  *
  * The AirStrike class extends both EventCard and HyperCard to represent the card "Air Strike" in the game.
  */
-export class AirStrike final: public EventCard, public HyperCard {
+export class AirStrike final : public EventCard, public HyperCard {
 private:
     static constexpr Metadata METADATA = {
         .cardKey = "CARD_HYPER_FERNET",
@@ -259,7 +259,7 @@ public:
  *
  * The BindingChains class extends both EventCard and HyperCard to represent the card "Binding Chains" in the game.
  */
-export class BindingChains final: public EventCard, public HyperCard {
+export class BindingChains final : public EventCard, public HyperCard {
 private:
     static constexpr Metadata METADATA = {
         .cardKey = "CARD_HYPER_HIME",
@@ -297,7 +297,7 @@ public:
  *
  * The Ubiquitous class extends both BoostCard and HyperCard to represent the card "Ubiquitous" in the game.
  */
-export class Ubiquitous final: public BoostCard, public HyperCard {
+export class Ubiquitous final : public BoostCard, public HyperCard {
 private:
     static constexpr Metadata METADATA = {
         .cardKey = "CARD_HYPER_POPPO",
@@ -335,7 +335,7 @@ public:
  *
  * The MagicalInferno class extends both EventCard and HyperCard to represent the card "Magical Inferno" in the game.
  */
-export class MagicalInferno final: public EventCard, public HyperCard {
+export class MagicalInferno final : public EventCard, public HyperCard {
 private:
     static constexpr Metadata METADATA = {
         .cardKey = "CARD_HYPER_MIO",
@@ -373,7 +373,7 @@ public:
  *
  * The ChristmasInferno class extends both EventCard and HyperCard to represent the card "Christmas Inferno" in the game.
  */
-export class ChristmasInferno final: public EventCard, public HyperCard {
+export class ChristmasInferno final : public EventCard, public HyperCard {
 private:
     static constexpr Metadata METADATA = {
         .cardKey = "CARD_HYPER_MIOFESTIVE",
@@ -411,7 +411,7 @@ public:
  *
  * The BlueCrowTheSecond class extends both BattleCard and HyperCard to represent the card "Blue Crow the Second" in the game.
  */
-export class BlueCrowTheSecond final: public BattleCard, public HyperCard {
+export class BlueCrowTheSecond final : public BattleCard, public HyperCard {
 private:
     static constexpr Metadata METADATA = {
         .cardKey = "CARD_HYPER_PEAT",
@@ -449,7 +449,7 @@ public:
  *
  * The ExtraordinarySpecs class extends both BoostCard and HyperCard to represent the card "Extraordinary Specs" in the game.
  */
-export class ExtraordinarySpecs final: public BoostCard, public HyperCard {
+export class ExtraordinarySpecs final : public BoostCard, public HyperCard {
 private:
     static constexpr Metadata METADATA = {
         .cardKey = "CARD_HYPER_SORA",
@@ -487,7 +487,7 @@ public:
  *
  * The MagicalMassacre class extends both EventCard and HyperCard to represent the card "Magical Massacre" in the game.
  */
-export class MagicalMassacre final: public EventCard, public HyperCard {
+export class MagicalMassacre final : public EventCard, public HyperCard {
 private:
     static constexpr Metadata METADATA = {
         .cardKey = "CARD_HYPER_TOMOMO",
@@ -525,7 +525,7 @@ public:
  *
  * The Gamble class extends both EventCard and HyperCard to represent the card "Gamble!" in the game.
  */
-export class Gamble final: public EventCard, public HyperCard {
+export class Gamble final : public EventCard, public HyperCard {
 private:
     static constexpr Metadata METADATA = {
         .cardKey = "CARD_HYPER_YUKI",

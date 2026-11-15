@@ -3,7 +3,7 @@
  * @module openjuice.ui.screens:ShopScreen
  * @brief Definition of the ShopScreen class.
  *
- * This file contains the definition of the ShopScreen class.
+ * This is the screen for the shop.
  */
 
 module;
@@ -36,7 +36,7 @@ BEGIN_MODULE_NAMESPACE(openjuice::ui::screens);
  * @brief Shop screen implementation
  * @extends Screen
  */
-export class ShopScreen final: public Screen {
+export class ShopScreen final : public Screen {
 private:
     [[maybe_unused]]
     bool initialized = false; ///< Whether the screen has been initialized

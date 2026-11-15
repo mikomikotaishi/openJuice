@@ -59,7 +59,7 @@ public:
             case Card::Of::BANNER:
                 return Pointers::shared<GenericBannerCard>();
         }
-        Ops::unreachable();
+        System::unreachable();
     }
 };
 

@@ -3,7 +3,7 @@
  * @module openjuice.ui.screens:TitleScreen
  * @brief Definition of the TitleScreen class.
  *
- * This file contains the definition of the TitleScreen class.
+ * This is the title screen, the first screen that appears when the program begins.
  */
 
 module;
@@ -38,7 +38,7 @@ BEGIN_MODULE_NAMESPACE(openjuice::ui::screens);
  * @brief Title screen implementation
  * @extends Screen
  */
-export class TitleScreen final: public Screen {
+export class TitleScreen final : public Screen {
 private:
     SharedPointer<ProfileManager> profile; ///< The injected profile manager.
 
@@ -89,7 +89,7 @@ private:
                         switchScreen(Screen::Of::EXIT);
                         return true;
                     default:
-                        Ops::unreachable();
+                        System::unreachable();
                 }
             }
             return false;

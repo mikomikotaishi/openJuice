@@ -3,7 +3,7 @@
  * @module openjuice.ui.screens:CharacterSelectScreen
  * @brief Definition of the CharacterSelectScreen class.
  *
- * This file contains the definition of the CharacterSelectScreen class.
+ * This is the character selection screen, in singleplayer and multiplayer.
  */
 
 module;
@@ -36,7 +36,7 @@ BEGIN_MODULE_NAMESPACE(openjuice::ui::screens);
  * @brief Character selection screen implementation
  * @extends Screen
  */
-export class CharacterSelectScreen final: public Screen {
+export class CharacterSelectScreen final : public Screen {
 private:
     [[maybe_unused]]
     bool initialized = false; ///< Whether the screen has been initialized

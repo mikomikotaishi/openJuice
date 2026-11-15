@@ -35,7 +35,7 @@ BEGIN_MODULE_NAMESPACE(openjuice::engine::card::mushroom);
  * 
  * The BattleMushroomCard abstract class extends the Card abstract class and represents a Battle-type Mushroom card with specific attributes.
  */
-export class BattleMushroomCard: public BattleCard, public MushroomCard {
+export class BattleMushroomCard : public BattleCard, public MushroomCard {
 public:
     /**
      * @enum Effect
@@ -43,7 +43,7 @@ public:
      * 
      * The Effect enumeration defines the types of possible mushroom cards of Battle type in the game.
      */
-    enum class Effect: u8 {
+    enum class Effect : u8 {
         NULL_BATTLE = 1, ///< No effect (always appears)
         ATTACK_UP, ///< Gain +1/2/3 ATK during this battle
         ATTACK_DOWN, ///< Gain -1/2/3 ATK during this battle
@@ -100,7 +100,7 @@ protected:
             case Effect::ROLL_SIX:
                 return "CARD_SHROOM_ROLLSIX";
         }
-        Ops::unreachable();
+        System::unreachable();
     }
 
     /**
@@ -161,7 +161,7 @@ public:
  * 
  * The BoostMushroomCard abstract class extends the Card abstract class and represents a Boost-type Mushroom card with specific attributes.
  */
-export class BoostMushroomCard: public BoostCard, public MushroomCard {
+export class BoostMushroomCard : public BoostCard, public MushroomCard {
 public:
     /**
     * @enum Effect
@@ -169,7 +169,7 @@ public:
     * 
     * The Effect enumeration defines the types of possible mushroom cards of Boost type in the game.
     */
-    enum class Effect: u8 {
+    enum class Effect : u8 {
         NULL_BOOST = Ops::to_underlying(BattleMushroomCard::Effect::ROLL_SIX) + 1, ///< No effect (always appears)
         MOVE_UP, ///< Gain +1/2/3 MOV on next roll
         MOVE_DOWN, ///< Gain -1/2/3 MOV on next roll
@@ -232,7 +232,7 @@ protected:
             case Effect::WIN:
                 return "CARD_SHROOM_WIN";
         }
-        Ops::unreachable();
+        System::unreachable();
     }
 
     /**
@@ -293,7 +293,7 @@ public:
  * 
  * The BoostMushroomCard abstract class extends the Card abstract class and represents a Legendary Mushroom card with specific attributes.
  */
-export class LegendaryMushroomCard: public GiftCard, public MushroomCard {
+export class LegendaryMushroomCard : public GiftCard, public MushroomCard {
 public:
     /**
      * @enum Effect
@@ -301,7 +301,7 @@ public:
      * 
      * The Effect enumeration defines the types of possible Legendary mushroom cards in the game.
      */
-    enum class Effect: u8 {
+    enum class Effect : u8 {
         STARS = 1, ///< Gain +Lvl stars from all sources, winner (player) steals this card upon battle KO
         WINS, ///< Gain +1 win from all sources, winner (player) steals this card upon battle KO
     };
@@ -312,7 +312,7 @@ public:
      * 
      * The Color enumeration defines the possible colors a legendary mushroom card may have.
      */
-    enum class Color: u8 {
+    enum class Color : u8 {
         LEGENDARY_RED,
         PHANTOM_BLUE,
     };
@@ -341,7 +341,7 @@ protected:
             case Effect::WINS:
                 return "CARD_SHROOM_LEGEND_WINS";
         }
-        Ops::unreachable();
+        System::unreachable();
     }
 
     /**
@@ -357,7 +357,7 @@ protected:
             case Color::PHANTOM_BLUE:
                 return "CARD_SHROOM_PHANTOMBLUE";
         }
-        Ops::unreachable();
+        System::unreachable();
     }
 
     /**
@@ -373,7 +373,7 @@ protected:
             case Color::PHANTOM_BLUE:
                 return "CARD_ARTIST_COFFGIRL";
         }
-        Ops::unreachable();
+        System::unreachable();
     }
 
     /**
@@ -435,11 +435,11 @@ using openjuice::engine::card::mushroom::LegendaryMushroomCard;
 namespace stdx::fmt {
     template <>
     struct Formatter<BattleMushroomCard::Effect> {
-        static constexpr const char* parse(FormatParseContext& ctx) noexcept {
+        constexpr FormatParseContext::iterator parse(FormatParseContext& ctx) noexcept {
             return ctx.begin();
         }
 
-        static FormatContext::iterator format(BattleMushroomCard::Effect type, FormatContext& ctx) {
+        FormatContext::iterator format(BattleMushroomCard::Effect type, FormatContext& ctx) const {
             StringView name;
             switch (type) {
                 case BattleMushroomCard::Effect::NULL_BATTLE:
@@ -482,11 +482,11 @@ namespace stdx::fmt {
 
     template <>
     struct Formatter<BoostMushroomCard::Effect> {
-        static constexpr const char* parse(FormatParseContext& ctx) noexcept {
+        constexpr FormatParseContext::iterator parse(FormatParseContext& ctx) noexcept {
             return ctx.begin();
         }
 
-        static FormatContext::iterator format(BoostMushroomCard::Effect type, FormatContext& ctx) {
+        FormatContext::iterator format(BoostMushroomCard::Effect type, FormatContext& ctx) const {
             StringView name;
             switch (type) {
                 case BoostMushroomCard::Effect::NULL_BOOST:
@@ -535,11 +535,11 @@ namespace stdx::fmt {
 
     template <>
     struct Formatter<LegendaryMushroomCard::Color> {
-        static constexpr const char* parse(FormatParseContext& ctx) noexcept {
+        constexpr FormatParseContext::iterator parse(FormatParseContext& ctx) noexcept {
             return ctx.begin();
         }
 
-        static FormatContext::iterator format(LegendaryMushroomCard::Color type, FormatContext& ctx) {
+        FormatContext::iterator format(LegendaryMushroomCard::Color type, FormatContext& ctx) const {
             StringView name;
             switch (type) {
                 case LegendaryMushroomCard::Color::LEGENDARY_RED:
@@ -555,11 +555,11 @@ namespace stdx::fmt {
 
     template <>
     struct Formatter<LegendaryMushroomCard::Effect> {
-        static constexpr const char* parse(FormatParseContext& ctx) {
+        constexpr FormatParseContext::iterator parse(FormatParseContext& ctx) {
             return ctx.begin();
         }
 
-        static FormatContext::iterator format(LegendaryMushroomCard::Effect type, FormatContext& ctx) {
+        FormatContext::iterator format(LegendaryMushroomCard::Effect type, FormatContext& ctx) const {
             StringView name;
             switch (type) {
                 case LegendaryMushroomCard::Effect::STARS:

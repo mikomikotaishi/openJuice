@@ -32,7 +32,7 @@ BEGIN_MODULE_NAMESPACE(openjuice::card::coop::seasonal);
  *
  * The SeasonalUltimateWeaponInTheSun class extends both BoostCard, HyperCard, and CoopCard to represent the card "Chaos Protect" in the game.
  */
-export class SeasonalUltimateWeaponInTheSun final: public BoostCard, public HyperCard, public CoopCard {
+export class SeasonalUltimateWeaponInTheSun final : public BoostCard, public HyperCard, public CoopCard {
 private:
     static constexpr Metadata METADATA = {
         .cardKey = "CARD_HYPER_SUMMER2018_ATTACKER",
@@ -71,7 +71,7 @@ public:
  *
  * The SeasonalLifeguardOnTheWhiteBeach class extends both EventCard, HyperCard, and CoopCard to represent the card "Lifeguard on the White Beach" (seasonal) in the game.
  */
-export class SeasonalLifeguardOnTheWhiteBeach final: public EventCard, public HyperCard, public CoopCard {
+export class SeasonalLifeguardOnTheWhiteBeach final : public EventCard, public HyperCard, public CoopCard {
 private:
     static constexpr Metadata METADATA = {
         .cardKey = "CARD_HYPER_SUMMER2018_DEFENDER",
@@ -110,7 +110,7 @@ public:
  *
  * The SeasonalGuardianOfBloomingFlowers class extends both BoostCard, HyperCard, and CoopCard to represent the card "Guardian of Blooming Flowers" (seasonal) in the game.
  */
-export class SeasonalGuardianOfBloomingFlowers final: public BoostCard, public HyperCard, public CoopCard {
+export class SeasonalGuardianOfBloomingFlowers final : public BoostCard, public HyperCard, public CoopCard {
 private:
     static constexpr Metadata METADATA = {
         .cardKey = "CARD_HYPER_SUMMER2018_SUPPORT",
@@ -149,7 +149,7 @@ public:
  *
  * The SeasonalUnforgivingAvenger class extends both BoostCard and CoopCard to represent the card "Unforgiving Avenger" (seasonal) in the game.
  */
-export class SeasonalUnforgivingAvenger final: public BattleCard, public HyperCard, public CoopCard {
+export class SeasonalUnforgivingAvenger final : public BattleCard, public HyperCard, public CoopCard {
 private:
     static constexpr Metadata METADATA = {
         .cardKey = "CARD_HYPER_SUMMER2018_AVENGER",

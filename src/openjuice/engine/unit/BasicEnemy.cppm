@@ -25,7 +25,7 @@ BEGIN_MODULE_NAMESPACE(openjuice::engine::unit);
  * 
  * The BasicEnemy interface extends the Enemy interface and represents a basic enemy unit with specific attributes.
  */
-export class BasicEnemy: public Enemy {
+export class BasicEnemy : public Enemy {
 public:
     /**
      * @brief Constructor to initialize a BasicEnemy object.
